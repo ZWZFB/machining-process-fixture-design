@@ -1,0 +1,24 @@
+[
+  {
+    "formula_id": "F-p80-1",
+    "name": "镗杆直径经验选取公式",
+    "formula_latex": "d = (0.7 \\sim 0.8)D \\quad (\\text{mm})",
+    "formula_plain": "d = (0.7 ~ 0.8)D (mm)",
+    "symbols": [
+      {
+        "symbol": "d",
+        "meaning": "镗杆直径",
+        "unit": "mm"
+      },
+      {
+        "symbol": "D",
+        "meaning": "工件被加工孔直径",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "镗模设计中按工件被加工孔直径经验选取镗杆直径；亦可按表 3-18 选取。镗杆直径一般应大于 25 mm，特殊情况下不得小于 15 mm；直径大于 80 mm 时应制成空心的，以减轻重量；同根镗杆上的直径应尽量一致。",
+    "book_page": "80",
+    "pdf_page": 90,
+    "modules": ["M6", "M7"]
+  }
+]

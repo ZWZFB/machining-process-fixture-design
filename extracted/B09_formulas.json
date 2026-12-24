@@ -1,0 +1,84 @@
+[
+  {
+    "formula_id": "F-p48-1",
+    "name": "半精车削第一次行程背吃刀量（切深）公式",
+    "formula_latex": "a_{\\mathrm{p}} = \\left(\\frac{2}{3} \\sim \\frac{3}{4}\\right)h",
+    "formula_plain": "a_p = (2/3 ~ 3/4)h",
+    "symbols": [
+      {
+        "symbol": "a_p",
+        "meaning": "第一次行程背吃刀量（即切削深度）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "h",
+        "meaning": "半精加工单边余量",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "车削半精加工时，若单边余量 h > 2 mm，则应分在两次行程中切除，此为第一次行程切深。",
+    "book_page": "48",
+    "pdf_page": 58,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p49-1",
+    "name": "半精车削第二次行程背吃刀量（切深）公式",
+    "formula_latex": "a_{\\mathrm{p}} = \\left(\\frac{1}{3} \\sim \\frac{1}{4}\\right)h",
+    "formula_plain": "a_p = (1/3 ~ 1/4)h",
+    "symbols": [
+      {
+        "symbol": "a_p",
+        "meaning": "第二次行程背吃刀量（即切削深度）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "h",
+        "meaning": "半精加工单边余量",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "车削半精加工时，若单边余量 h > 2 mm，则应分在两次行程中切除，此为第二次行程切深（如 h <= 2 mm，可一次切除）。",
+    "book_page": "49",
+    "pdf_page": 59,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p50-1",
+    "name": "年生产纲领所要求的单件时间计算公式",
+    "formula_latex": "T_{\\mathrm{d}} = 60T\\eta / N",
+    "formula_plain": "T_d = 60Tη/N (min)",
+    "symbols": [
+      {
+        "symbol": "T_d",
+        "meaning": "零件的年生产纲领所要求的单件时间",
+        "unit": "min"
+      },
+      {
+        "symbol": "T",
+        "meaning": "年基本工时",
+        "unit": "h/年"
+      },
+      {
+        "symbol": "N",
+        "meaning": "零件的年生产纲领",
+        "unit": "件/年"
+      },
+      {
+        "symbol": "η",
+        "meaning": "设备负荷率，一般取 0.75~0.85",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "用于平衡各工序的单件计算时间 T_c，以最大限度地发挥各台机床的生产效率、达到较高生产率并保证完成年生产任务。",
+    "book_page": "50",
+    "pdf_page": 60,
+    "modules": [
+      "M4"
+    ]
+  }
+]

@@ -1,0 +1,298 @@
+[
+  {
+    "formula_id": "F-p23-1",
+    "name": "粗铣 φ39 mm 二孔外端面单边公称余量计算公式",
+    "formula_latex": "Z = 2.0 - 0.2 = 1.8\\text{ (mm)}",
+    "formula_plain": "Z = 2.0 - 0.2 = 1.8 (mm)",
+    "symbols": [
+      {
+        "symbol": "Z",
+        "meaning": "粗铣单边公称加工余量",
+        "unit": "mm"
+      },
+      {
+        "symbol": "2.0",
+        "meaning": "锻件毛坯单边总加工余量（查《工艺手册》表 2.2-25，取 Z = 2 mm）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "0.2",
+        "meaning": "磨削单边加工余量（查《工艺手册》表 2.3-21）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "适用于“万向节滑动叉”φ39^{+0.027}_{-0.010} mm 二孔外端面（零件尺寸 118^{0}_{-0.07} mm）粗铣—磨削工艺路线，锻件重 6 kg，加工精度 F_2，复杂系数 S_3。",
+    "book_page": "13",
+    "pdf_page": 23,
+    "modules": ["M3"]
+  },
+  {
+    "formula_id": "F-p23-2",
+    "name": "φ39 mm 二孔外端面毛坯名义尺寸计算（调整法）",
+    "formula_latex": "118 + 2 \\times 2 = 122\\text{ (mm)}",
+    "formula_plain": "118 + 2 * 2 = 122 (mm)",
+    "symbols": [
+      {
+        "symbol": "118",
+        "meaning": "φ39 mm 二孔外端面零件基本尺寸（118^{0}_{-0.07}）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "2",
+        "meaning": "单边总加工余量 Z（另一因子 2 表示对称双面）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "122",
+        "meaning": "锻件毛坯名义尺寸",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "大批生产采用调整法加工，由图 1-3（φ39 mm 二孔外端面工序间尺寸公差分布图）得出，双面对称余量。",
+    "book_page": "13",
+    "pdf_page": 23,
+    "modules": ["M3"]
+  },
+  {
+    "formula_id": "F-p23-3",
+    "name": "φ39 mm 二孔外端面毛坯最大尺寸计算（调整法）",
+    "formula_latex": "122 + 1.3 \\times 2 = 124.6\\text{ (mm)}",
+    "formula_plain": "122 + 1.3 * 2 = 124.6 (mm)",
+    "symbols": [
+      {
+        "symbol": "122",
+        "meaning": "锻件毛坯名义尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "1.3",
+        "meaning": "锻件单边上偏差（查《工艺手册》表 2.2-14，材质系数 M_1，复杂系数 S_3）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "124.6",
+        "meaning": "锻件毛坯最大尺寸",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "由图 1-3 得出，双面对称端面，单边上偏差为 +1.3 mm。",
+    "book_page": "13",
+    "pdf_page": 23,
+    "modules": ["M3"]
+  },
+  {
+    "formula_id": "F-p23-4",
+    "name": "φ39 mm 二孔外端面毛坯最小尺寸计算（调整法）",
+    "formula_latex": "122 - 0.7 \\times 2 = 120.6\\text{ (mm)}",
+    "formula_plain": "122 - 0.7 * 2 = 120.6 (mm)",
+    "symbols": [
+      {
+        "symbol": "122",
+        "meaning": "锻件毛坯名义尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "0.7",
+        "meaning": "锻件单边下偏差绝对值（单边下偏差为 -0.7 mm）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "120.6",
+        "meaning": "锻件毛坯最小尺寸",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "由图 1-3 得出，双面对称端面，单边下偏差为 -0.7 mm。",
+    "book_page": "13",
+    "pdf_page": 23,
+    "modules": ["M3"]
+  },
+  {
+    "formula_id": "F-p23-5",
+    "name": "φ39 mm 二孔外端面粗铣后最大尺寸计算（调整法）",
+    "formula_latex": "118 + 0.2 \\times 2 = 118.4\\text{ (mm)}",
+    "formula_plain": "118 + 0.2 * 2 = 118.4 (mm)",
+    "symbols": [
+      {
+        "symbol": "118",
+        "meaning": "磨削后零件最大极限尺寸（118^{0}_{-0.07}）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "0.2",
+        "meaning": "磨削单边加工余量（因子 2 表示双面）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "118.4",
+        "meaning": "粗铣后最大极限尺寸",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "由图 1-3 得出，外端面加工尺寸公差按“入体方向”（向负向）标注。",
+    "book_page": "13",
+    "pdf_page": 23,
+    "modules": ["M3"]
+  },
+  {
+    "formula_id": "F-p23-6",
+    "name": "φ39 mm 二孔外端面粗铣后最小尺寸计算（调整法）",
+    "formula_latex": "118.4 - 0.22 = 118.18\\text{ (mm)}",
+    "formula_plain": "118.4 - 0.22 = 118.18 (mm)",
+    "symbols": [
+      {
+        "symbol": "118.4",
+        "meaning": "粗铣后最大极限尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "0.22",
+        "meaning": "粗铣工序 IT11 级加工尺寸公差（偏差 -0.22 mm，入体方向）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "118.18",
+        "meaning": "粗铣后最小极限尺寸",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "由图 1-3 得出，粗铣工序加工精度规定为 IT11 级，偏差 -0.22 mm（入体方向）。",
+    "book_page": "13",
+    "pdf_page": 23,
+    "modules": ["M3"]
+  },
+  {
+    "formula_id": "F-p25-1",
+    "name": "车削切削速度计算公式",
+    "formula_latex": "v_{\\text{c}} = \\frac{c_v}{T^m a_{\\text{p}}^{x_v} f^{y_v}} k_v \\quad (\\text{m/min})",
+    "formula_plain": "v_c = (c_v / (T^m * a_p^(x_v) * f^(y_v))) * k_v (m/min)",
+    "symbols": [
+      {
+        "symbol": "v_c",
+        "meaning": "切削速度",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "c_v",
+        "meaning": "切削速度系数（查《切削手册》表 1.27，本例取 242）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "T",
+        "meaning": "刀具寿命（本例选 T = 60）",
+        "unit": "min"
+      },
+      {
+        "symbol": "m",
+        "meaning": "刀具寿命指数（本例取 0.2）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "a_p",
+        "meaning": "背吃刀量（本例按 3 计）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "x_v",
+        "meaning": "背吃刀量指数（本例取 0.15）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量（本例取 0.5）",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "y_v",
+        "meaning": "进给量指数（本例取 0.35）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "k_v",
+        "meaning": "切削速度总修正系数（查《切削手册》表 1.28，为各分项修正系数 k_mv、k_sv、k_kv、k_krv、k_bv 之积）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "按《切削用量简明手册》（第 3 版）表 1.27，用于计算法确定车削切削速度；本例为 C620-1 卧式车床用 YT15 硬质合金车刀（刀杆 16 mm × 25 mm，k_r = 90°，γ_0 = 15°，α_0 = 12°，r_R = 0.5 mm）粗车正火 45 钢（σ_b = 0.60 GPa）模锻件 M60 × 1 mm 端面。",
+    "book_page": "15",
+    "pdf_page": 25,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p25-2",
+    "name": "工序 1 粗车 M60 × 1 mm 端面切削速度代入计算式（续至书 p.16）",
+    "formula_latex": "v_{\\text{c}} = \\frac{242}{60^{0.2} \\times 3^{0.15} \\times 0.5^{0.35}} \\times 1.44 \\times 0.8 \\times 1.04 \\times 0.81 \\times 0.97",
+    "formula_plain": "v_c = (242 / (60^0.2 * 3^0.15 * 0.5^0.35)) * 1.44 * 0.8 * 1.04 * 0.81 * 0.97",
+    "symbols": [
+      {
+        "symbol": "v_c",
+        "meaning": "粗车 M60 × 1 mm 端面计算切削速度（数值结果接书 p.16）",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "c_v",
+        "meaning": "切削速度系数，取 242",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "T",
+        "meaning": "刀具寿命，取 60",
+        "unit": "min"
+      },
+      {
+        "symbol": "m",
+        "meaning": "寿命指数，取 0.2",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "a_p",
+        "meaning": "背吃刀量，取 3",
+        "unit": "mm"
+      },
+      {
+        "symbol": "x_v",
+        "meaning": "背吃刀量指数，取 0.15",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量，取 0.5",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "y_v",
+        "meaning": "进给量指数，取 0.35",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "k_mv",
+        "meaning": "修正系数（查《切削手册》表 1.28），取 1.44",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "k_sv",
+        "meaning": "修正系数（查《切削手册》表 1.28），取 0.8",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "k_kv",
+        "meaning": "修正系数（查《切削手册》表 1.28），取 1.04",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "k_krv",
+        "meaning": "修正系数（查《切削手册》表 1.28），取 0.81",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "k_bv",
+        "meaning": "修正系数（查《切削手册》表 1.28），取 0.97",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "工序 1 粗车 M60 × 1 mm 端面，实际端面最大余量按 Z_max = 5.5 mm 分两次加工、a_p = 3 mm 计，f = 0.5 mm/r，T = 60 min；本式位于书 p.15 末行，最终数值结果延续至书 p.16。",
+    "book_page": "15",
+    "pdf_page": 25,
+    "modules": ["M4"]
+  }
+]

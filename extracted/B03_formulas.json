@@ -1,0 +1,1179 @@
+[
+  {
+    "formula_id": "F-p16-1",
+    "name": "车削主轴计算转速公式（端面/外圆）",
+    "formula_latex": "n_{\\mathrm{s}} = \\frac{1000 v_{\\mathrm{c}}}{\\pi d_{\\mathrm{w}}}",
+    "formula_plain": "n_s = 1000 * v_c / (π * d_w)",
+    "symbols": [
+      {
+        "symbol": "n_s",
+        "meaning": "计算所得机床主轴转速",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "v_c",
+        "meaning": "计算切削速度",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "d_w",
+        "meaning": "工件待加工表面直径（实例中取 65）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "用于根据计算切削速度确定车床主轴理论转速；书p.16用于粗车端面（v_c=108.6 m/min, d_w=65 mm -> n_s≈532 r/min）及粗车φ62 mm外圆（v_c=116 m/min, d_w=65 mm -> n_s=568 r/min）。",
+    "book_page": "16",
+    "pdf_page": 26,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p16-2",
+    "name": "端面车削径向加工长度计算式（实例）",
+    "formula_latex": "l = \\frac{65 - 40}{2} = 12.5\\,\\mathrm{mm}",
+    "formula_plain": "l = (65 - 40) / 2 = 12.5 mm",
+    "symbols": [
+      {
+        "symbol": "l",
+        "meaning": "端面车削工件加工长度（径向切削行程）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "工序1粗车端面（外径65 mm至内径40 mm），按《工艺手册》表6.2-1确定工时参数，另取 l_1=2 mm, l_2=0, l_s=0。",
+    "book_page": "16",
+    "pdf_page": 26,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p16-3",
+    "name": "车削机动时间（切削工时）计算公式（含附加行程及走刀次数）",
+    "formula_latex": "t_{\\mathrm{m}} = \\frac{l + l_1 + l_2 + l_{\\mathrm{s}}}{n_{\\mathrm{w}} f} i",
+    "formula_plain": "t_m = ((l + l_1 + l_2 + l_s) / (n_w * f)) * i",
+    "symbols": [
+      {
+        "symbol": "t_m",
+        "meaning": "切削工时（机动时间）",
+        "unit": "min"
+      },
+      {
+        "symbol": "l",
+        "meaning": "工件切削长度（实例为12.5）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l_1",
+        "meaning": "切入长度（实例为2）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l_2",
+        "meaning": "切出长度（实例为0）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l_s",
+        "meaning": "附加行程长度（实例为0）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "n_w",
+        "meaning": "选定机床主轴转速（实例为600）",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量（实例为0.5）",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "i",
+        "meaning": "走刀次数（实例为2）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "按《工艺手册》表6.2-1用于车端面等车削切削工时计算；实例算得 t_m = (12.5+2)/(600×0.5)×2 = 0.096 min。",
+    "book_page": "16",
+    "pdf_page": 26,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p16-4",
+    "name": "外圆车削切削速度经验计算公式",
+    "formula_latex": "v_{\\mathrm{c}} = \\frac{c_v}{T^m a_{\\mathrm{p}}^{x_v} f^{y_v}} k_v",
+    "formula_plain": "v_c = (c_v / (T^m * a_p^(x_v) * f^(y_v))) * k_v",
+    "symbols": [
+      {
+        "symbol": "v_c",
+        "meaning": "切削速度",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "c_v",
+        "meaning": "切削速度系数（实例为242）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "T",
+        "meaning": "刀具寿命（实例为60）",
+        "unit": "min"
+      },
+      {
+        "symbol": "m",
+        "meaning": "刀具寿命指数（实例为0.2）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "a_p",
+        "meaning": "切削深度（背吃刀量，粗车φ62取1.5，车φ60取1）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "x_v",
+        "meaning": "切削深度对切削速度的影响指数（实例为0.15）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量（实例为0.5）",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "y_v",
+        "meaning": "进给量对切削速度的影响指数（实例为0.35）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "k_v",
+        "meaning": "切削速度综合修正系数（书p.16粗车φ62取1.44×0.8×0.81×0.97；书p.17车φ60取k_m×k_k=1.44×0.81）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "见《切削手册》表1.27，适用于外圆车削切削速度计算；书p.16粗车φ62 mm外圆算得 v_c = 116 m/min，书p.17车φ60 mm外圆柱面算得 v_c = 159 m/min。",
+    "book_page": "16",
+    "pdf_page": 26,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p16-5",
+    "name": "车外圆实际切削速度计算公式",
+    "formula_latex": "v = \\frac{\\pi d n}{1000}",
+    "formula_plain": "v = π * d * n / 1000",
+    "symbols": [
+      {
+        "symbol": "v",
+        "meaning": "实际切削速度",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "d",
+        "meaning": "工件待加工表面直径（实例为65）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "n",
+        "meaning": "按机床选取的实际主轴转速（实例为600）",
+        "unit": "r/min"
+      }
+    ],
+    "conditions": "按机床主轴转速档位圆整选定实际转速后，核算实际切削速度；书p.16算得 v = π×65×600/1000 = 122 m/min。",
+    "book_page": "16",
+    "pdf_page": 26,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p16-6",
+    "name": "主切削力经验计算公式",
+    "formula_latex": "F_{\\mathrm{c}} = cF_{\\mathrm{c}} a_{\\mathrm{p}}^{xF_{\\mathrm{c}}} f^{yF_{\\mathrm{c}}} v_{\\mathrm{c}}^{nF_{\\mathrm{c}}} kF_{\\mathrm{c}}",
+    "formula_plain": "F_c = cF_c * a_p^(xF_c) * f^(yF_c) * v_c^(nF_c) * kF_c",
+    "symbols": [
+      {
+        "symbol": "F_c",
+        "meaning": "主切削力",
+        "unit": "N"
+      },
+      {
+        "symbol": "cF_c",
+        "meaning": "主切削力系数（实例为2795）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "a_p",
+        "meaning": "切削深度（实例为1.5）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "xF_c",
+        "meaning": "切削深度对主切削力的影响指数（实例为1.0）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量（实例为0.5）",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "yF_c",
+        "meaning": "进给量对主切削力的影响指数（实例为0.75）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "v_c",
+        "meaning": "实际切削速度（实例为122）",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "nF_c",
+        "meaning": "切削速度对主切削力的影响指数（实例为-0.15）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "kF_c",
+        "meaning": "主切削力综合修正系数（实例为 k_mp × k_kr = 0.94 × 0.89）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "按《切削手册》表1.29所示公式计算，用于粗车φ62 mm外圆时校验机床功率及进给系统强度；实例算得 F_c = 1012.5 N。",
+    "book_page": "16",
+    "pdf_page": 26,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p16-7",
+    "name": "主切削力工件材料强度修正系数公式",
+    "formula_latex": "k_{\\mathrm{mp}} = \\left(\\frac{\\sigma_{\\mathrm{b}}}{650}\\right)^{n_{\\text{无法识别，需人工核对}}}",
+    "formula_plain": "k_mp = (σ_b / 650)^(n_无法识别，需人工核对)",
+    "symbols": [
+      {
+        "symbol": "k_mp",
+        "meaning": "主切削力工件材料强度修正系数（实例算得0.94）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "σ_b",
+        "meaning": "工件材料抗拉强度（实例为600）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "n_无法识别，需人工核对",
+        "meaning": "材料强度影响指数（下标印刷极小需400DPI核对，实例代入值0.75）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "用于主切削力 F_c 计算中的材料修正系数，实例中 (600/650)^0.75 = 0.94，另取主偏角修正系数 k_kr = 0.89。",
+    "book_page": "16",
+    "pdf_page": 26,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p16-8",
+    "name": "切削消耗功率计算公式",
+    "formula_latex": "P_{\\mathrm{c}} = \\frac{F_{\\mathrm{c}} v_{\\mathrm{c}}}{6 \\times 10^4}",
+    "formula_plain": "P_c = F_c * v_c / (6 * 10^4)",
+    "symbols": [
+      {
+        "symbol": "P_c",
+        "meaning": "切削时消耗功率",
+        "unit": "kW"
+      },
+      {
+        "symbol": "F_c",
+        "meaning": "主切削力（实例为1012.5）",
+        "unit": "N"
+      },
+      {
+        "symbol": "v_c",
+        "meaning": "实际切削速度（实例为122）",
+        "unit": "m/min"
+      }
+    ],
+    "conditions": "用于校验机床主轴传递功率是否足够；实例算得 P_c = 2.06 kW，小于 C620-1 车床在 n=600 r/min 时主轴最大传递功率 5.5 kW（主电动机功率 7.8 kW）。",
+    "book_page": "16",
+    "pdf_page": 26,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p17-1",
+    "name": "径向切削力经验计算公式",
+    "formula_latex": "F_{\\mathrm{p}} = cF_{\\mathrm{p}} a_{\\mathrm{p}}^{xF_{\\mathrm{p}}} f^{yF_{\\mathrm{p}}} v_{\\mathrm{c}}^{nF_{\\mathrm{p}}} kF_{\\mathrm{p}}",
+    "formula_plain": "F_p = cF_p * a_p^(xF_p) * f^(yF_p) * v_c^(nF_p) * kF_p",
+    "symbols": [
+      {
+        "symbol": "F_p",
+        "meaning": "径向切削力",
+        "unit": "N"
+      },
+      {
+        "symbol": "cF_p",
+        "meaning": "径向切削力系数（实例为1940）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "a_p",
+        "meaning": "切削深度（实例为1.5）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "xF_p",
+        "meaning": "切削深度对径向切削力的影响指数（实例为0.9）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量（实例为0.5）",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "yF_p",
+        "meaning": "进给量对径向切削力的影响指数（实例为0.6）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "v_c",
+        "meaning": "实际切削速度（实例为122）",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "nF_p",
+        "meaning": "切削速度对径向切削力的影响指数（实例为-0.3）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "kF_p",
+        "meaning": "径向切削力综合修正系数（实例为 k_mp × k_kr = 0.897 × 0.5）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "按《切削手册》表1.29所示公式计算，用于校验机床进给系统强度；实例算得 F_p = 195 N。",
+    "book_page": "17",
+    "pdf_page": 27,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p17-2",
+    "name": "径向切削力工件材料强度修正系数公式",
+    "formula_latex": "k_{\\mathrm{mp}} = \\left(\\frac{\\sigma_{\\mathrm{b}}}{650}\\right)^{n_{\\text{无法识别，需人工核对}}}",
+    "formula_plain": "k_mp = (σ_b / 650)^(n_无法识别，需人工核对)",
+    "symbols": [
+      {
+        "symbol": "k_mp",
+        "meaning": "径向切削力工件材料强度修正系数（实例算得0.897）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "σ_b",
+        "meaning": "工件材料抗拉强度（实例为600）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "n_无法识别，需人工核对",
+        "meaning": "材料强度影响指数（下标印刷极小需400DPI核对，实例代入值1.35）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "用于径向切削力 F_p 计算中的材料修正系数，实例中 (600/650)^1.35 = 0.897，另取 k_kr = 0.5。",
+    "book_page": "17",
+    "pdf_page": 27,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p17-3",
+    "name": "轴向切削力经验计算公式",
+    "formula_latex": "F_{\\mathrm{f}} = cF_{\\mathrm{f}} a_{\\mathrm{p}}^{xF_{\\mathrm{f}}} f^{yF_{\\mathrm{f}}} v_{\\mathrm{c}}^{nF_{\\mathrm{f}}} kF_{\\mathrm{f}}",
+    "formula_plain": "F_f = cF_f * a_p^(xF_f) * f^(yF_f) * v_c^(nF_f) * kF_f",
+    "symbols": [
+      {
+        "symbol": "F_f",
+        "meaning": "轴向切削力",
+        "unit": "N"
+      },
+      {
+        "symbol": "cF_f",
+        "meaning": "轴向切削力系数（实例为2880）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "a_p",
+        "meaning": "切削深度（实例为1.5）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "xF_f",
+        "meaning": "切削深度对轴向切削力的影响指数（实例为1.0）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量（实例为0.5）",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "yF_f",
+        "meaning": "进给量对轴向切削力的影响指数（实例为0.5）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "v_c",
+        "meaning": "实际切削速度（实例为122）",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "nF_f",
+        "meaning": "切削速度对轴向切削力的影响指数（实例为-0.4）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "kF_f",
+        "meaning": "轴向切削力综合修正系数（实例为 k_mp × k_kr = 0.923 × 1.17）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "按《切削手册》表1.29所示公式计算，用于校验机床进给系统强度；实例算得 F_f = 480 N。",
+    "book_page": "17",
+    "pdf_page": 27,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p17-4",
+    "name": "轴向切削力工件材料强度修正系数公式",
+    "formula_latex": "k_{\\mathrm{mp}} = \\left(\\frac{\\sigma_{\\mathrm{b}}}{650}\\right)^{n_{\\text{无法识别，需人工核对}}}",
+    "formula_plain": "k_mp = (σ_b / 650)^(n_无法识别，需人工核对)",
+    "symbols": [
+      {
+        "symbol": "k_mp",
+        "meaning": "轴向切削力工件材料强度修正系数（实例算得0.923）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "σ_b",
+        "meaning": "工件材料抗拉强度（实例为600）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "n_无法识别，需人工核对",
+        "meaning": "材料强度影响指数（下标印刷极小需400DPI核对，实例代入值1.0）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "用于轴向切削力 F_f 计算中的材料修正系数，实例中 (600/650)^1.0 = 0.923，另取 k_kr = 1.17。",
+    "book_page": "17",
+    "pdf_page": 27,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p17-5",
+    "name": "纵向进给方向切削力对进给机构作用力计算公式",
+    "formula_latex": "F = F_{\\mathrm{f}} + \\mu (F_{\\mathrm{c}} + F_{\\mathrm{p}})",
+    "formula_plain": "F = F_f + μ * (F_c + F_p)",
+    "symbols": [
+      {
+        "symbol": "F",
+        "meaning": "切削力在纵向进给方向对进给机构的作用力",
+        "unit": "N"
+      },
+      {
+        "symbol": "F_f",
+        "meaning": "轴向切削力（实例为480）",
+        "unit": "N"
+      },
+      {
+        "symbol": "μ",
+        "meaning": "机床导轨与床鞍之间的摩擦系数（实例取0.1）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "F_c",
+        "meaning": "主切削力（实例为1012.5）",
+        "unit": "N"
+      },
+      {
+        "symbol": "F_p",
+        "meaning": "径向切削力（实例为195）",
+        "unit": "N"
+      }
+    ],
+    "conditions": "用于卧式车床纵向进给机构强度校验；实例算得 F = 600 N（原文印刷值），远小于 C620-1 机床纵向进给机构可承受的最大纵向力 3530 N（见《切削手册》表1.30）。",
+    "book_page": "17",
+    "pdf_page": 27,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p17-6",
+    "name": "单次走刀切削工时计算公式（车削/锪孔）",
+    "formula_latex": "t = \\frac{l + l_1 + l_2}{n f}",
+    "formula_plain": "t = (l + l_1 + l_2) / (n * f)",
+    "symbols": [
+      {
+        "symbol": "t",
+        "meaning": "切削工时",
+        "unit": "min"
+      },
+      {
+        "symbol": "l",
+        "meaning": "工件加工长度（粗车φ62取90，车φ60取20，锪φ55沉头孔取8）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l_1",
+        "meaning": "切入长度（粗车φ62取4，车φ60取4，锪φ55沉头孔取2）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l_2",
+        "meaning": "切出长度（上述三处均取0）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "n",
+        "meaning": "机床主轴转速（分别取600、770、44）",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量（分别取0.5、0.5、0.21）",
+        "unit": "mm/r"
+      }
+    ],
+    "conditions": "适用于单次走刀（i=1）的外圆车削及锪沉头孔切削工时计算；分别用于书p.17粗车φ62（t=0.31 min）、书p.17-18车φ60（t=0.062 min）及书p.20锪φ55沉头孔（t=1.08 min）。",
+    "book_page": "17",
+    "pdf_page": 27,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p17-7",
+    "name": "车外圆柱面主轴计算转速公式",
+    "formula_latex": "n = \\frac{1000 v}{\\pi d}",
+    "formula_plain": "n = 1000 * v / (π * d)",
+    "symbols": [
+      {
+        "symbol": "n",
+        "meaning": "计算所得主轴转速",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "v",
+        "meaning": "计算切削速度（实例为159）",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "d",
+        "meaning": "外圆柱面直径（实例为60）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "书p.17用于车φ60 mm外圆柱面计算转速，算得 n = 843 r/min，按机床说明书取 n = 770 r/min。",
+    "book_page": "17",
+    "pdf_page": 27,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p18-1",
+    "name": "高速钢螺纹车刀车螺纹切削速度经验计算公式",
+    "formula_latex": "v_{\\mathrm{c}} = \\frac{c_v}{T^m a_{\\mathrm{p}}^{x_v} t_1^{y_v}} k_v",
+    "formula_plain": "v_c = (c_v / (T^m * a_p^(x_v) * t_1^(y_v))) * k_v",
+    "symbols": [
+      {
+        "symbol": "v_c",
+        "meaning": "车螺纹切削速度",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "c_v",
+        "meaning": "切削速度系数（实例为11.8）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "T",
+        "meaning": "刀具寿命（实例为60）",
+        "unit": "min"
+      },
+      {
+        "symbol": "m",
+        "meaning": "刀具寿命指数（实例为0.11）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "a_p",
+        "meaning": "切削深度（粗车螺纹取0.17，精车螺纹取0.08）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "x_v",
+        "meaning": "切削深度影响指数（实例为0.70）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "t_1",
+        "meaning": "螺距（实例M60×1取1）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "y_v",
+        "meaning": "螺距影响指数（实例为0.3）",
+        "unit": "无量纲"
+      },
+      {
+        "symbol": "k_v",
+        "meaning": "切削速度修正系数（实例为 k_m × k_k = 1.11 × 0.75）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "由参考文献[7]查得，采用高速钢螺纹车刀车削 M60×1 mm 螺纹；粗车算得 v_c = 21.57 m/min，精车算得 v_c = 36.8 m/min。",
+    "book_page": "18",
+    "pdf_page": 28,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p18-2",
+    "name": "车螺纹切削速度工件材料修正系数计算式（实例）",
+    "formula_latex": "k_m = \\left(\\frac{0.637}{0.6}\\right)^{1.75} = 1.11",
+    "formula_plain": "k_m = (0.637 / 0.6)^1.75 = 1.11",
+    "symbols": [
+      {
+        "symbol": "k_m",
+        "meaning": "工件材料对车螺纹切削速度的修正系数",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "用于高速钢螺纹车刀车削 M60×1 mm 螺纹，配合另一修正系数 k_k = 0.75。",
+    "book_page": "18",
+    "pdf_page": 28,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p18-3",
+    "name": "车螺纹主轴计算转速公式",
+    "formula_latex": "n_1 = \\frac{1000 v_{\\mathrm{c}}}{\\pi D}, \\quad n_2 = \\frac{1000 v_{\\mathrm{c}}}{\\pi D}",
+    "formula_plain": "n_1 = 1000 * v_c / (π * D); n_2 = 1000 * v_c / (π * D)",
+    "symbols": [
+      {
+        "symbol": "n_1",
+        "meaning": "粗车螺纹计算主轴转速（实例为114.4）",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "n_2",
+        "meaning": "精车螺纹计算主轴转速（实例为195）",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "v_c",
+        "meaning": "粗/精车螺纹计算切削速度（分别为21.57、36.8）",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "D",
+        "meaning": "螺纹公称大径（实例为60）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "用于粗车及精车 M60×1 mm 螺纹确定主轴转速；按机床说明书粗车取 n=96 r/min（v_c=18 m/min），精车取 n=184 r/min（v=34 m/min）。",
+    "book_page": "18",
+    "pdf_page": 28,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p18-4",
+    "name": "车螺纹切削工时计算公式（粗车/精车）",
+    "formula_latex": "t_1 = \\frac{l + l_1}{n f} i, \\quad t_2 = \\frac{l + l_1}{n f} i",
+    "formula_plain": "t_1 = ((l + l_1) / (n * f)) * i; t_2 = ((l + l_1) / (n * f)) * i",
+    "symbols": [
+      {
+        "symbol": "t_1",
+        "meaning": "粗车螺纹切削工时（实例为0.75）",
+        "unit": "min"
+      },
+      {
+        "symbol": "t_2",
+        "meaning": "精车螺纹切削工时（实例为0.18）",
+        "unit": "min"
+      },
+      {
+        "symbol": "l",
+        "meaning": "螺纹切削长度（实例为15）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l_1",
+        "meaning": "切入长度（实例取3）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "n",
+        "meaning": "主轴转速（粗车代入96，精车原文代入195）",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量，等于螺距（实例为1）",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "i",
+        "meaning": "走刀次数（粗车为4，精车为2）",
+        "unit": "无量纲"
+      }
+    ],
+    "conditions": "车削 M60×1 mm 螺纹，取切入长度 l_1 = 3 mm；注：精车原文分母代入计算转速195而非选定转速184。",
+    "book_page": "18",
+    "pdf_page": 28,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p18-5",
+    "name": "车螺纹总工时公式",
+    "formula_latex": "t = t_1 + t_2",
+    "formula_plain": "t = t_1 + t_2",
+    "symbols": [
+      {
+        "symbol": "t",
+        "meaning": "车螺纹总切削工时（实例为0.93）",
+        "unit": "min"
+      },
+      {
+        "symbol": "t_1",
+        "meaning": "粗车螺纹工时（实例为0.75）",
+        "unit": "min"
+      },
+      {
+        "symbol": "t_2",
+        "meaning": "精车螺纹工时（实例为0.18）",
+        "unit": "min"
+      }
+    ],
+    "conditions": "适用于分粗车、精车两阶段的螺纹车削总机动时间汇总。",
+    "book_page": "18",
+    "pdf_page": 28,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p18-6",
+    "name": "钻孔主轴计算转速公式",
+    "formula_latex": "n_{\\mathrm{s}} = \\frac{1000 v}{\\pi d_{\\mathrm{w}}}",
+    "formula_plain": "n_s = 1000 * v / (π * d_w)",
+    "symbols": [
+      {
+        "symbol": "n_s",
+        "meaning": "钻孔计算主轴转速（实例为155）",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "v",
+        "meaning": "查表所得钻削切削速度（实例为12.25）",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "d_w",
+        "meaning": "钻孔直径（实例为25）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "工序2在转塔车床 C365L 上钻孔φ25 mm，按《切削手册》表2.13及表2.14（5类加工性）查得 v=12.25 m/min，算得 n_s=155 r/min，按《工艺手册》表4.2-2选取 n_w=136 r/min。",
+    "book_page": "18",
+    "pdf_page": 28,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p19-1",
+    "name": "钻孔实际切削速度计算公式",
+    "formula_latex": "v = \\frac{\\pi d_{\\mathrm{w}} n_{\\mathrm{w}}}{1000}",
+    "formula_plain": "v = π * d_w * n_w / 1000",
+    "symbols": [
+      {
+        "symbol": "v",
+        "meaning": "实际切削速度",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "d_w",
+        "meaning": "钻孔直径（实例为25）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "n_w",
+        "meaning": "按机床选取的实际主轴转速（实例为136）",
+        "unit": "r/min"
+      }
+    ],
+    "conditions": "工序2（1）钻孔φ25 mm 核算实际切削速度，算得 v = 10.68 m/min；同页（2）扩钻φ41 mm 亦用同式算得 v = π×41×58/1000 = 7.47 m/min。",
+    "book_page": "19",
+    "pdf_page": 29,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p19-2",
+    "name": "钻孔/扩钻/扩孔切削工时计算公式",
+    "formula_latex": "t = \\frac{l + l_1 + l_2}{n_{\\mathrm{w}} f}",
+    "formula_plain": "t = (l + l_1 + l_2) / (n_w * f)",
+    "symbols": [
+      {
+        "symbol": "t",
+        "meaning": "切削工时",
+        "unit": "min"
+      },
+      {
+        "symbol": "l",
+        "meaning": "加工孔深（实例均为150）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l_1",
+        "meaning": "切入长度（钻φ25取10，扩钻φ41取7，扩φ43取3）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l_2",
+        "meaning": "切出长度（钻φ25取4，扩钻φ41取2，扩φ43取1.5）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "n_w",
+        "meaning": "选定机床主轴转速（钻φ25为136，扩钻φ41原文分母代59，扩φ43为58）",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "f",
+        "meaning": "进给量（钻φ25为0.41，扩钻φ41为0.76，扩φ43为1.24）",
+        "unit": "mm/r"
+      }
+    ],
+    "conditions": "适用于通孔钻孔、钻头扩钻及扩孔钻扩孔的切削工时计算；实例分别算得 3 min、3.55 min、2.14 min。",
+    "book_page": "19",
+    "pdf_page": 29,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p19-3",
+    "name": "利用钻头扩钻时进给量经验换算公式",
+    "formula_latex": "f = (1.2 \\sim 1.3) f_{\\text{钻}}",
+    "formula_plain": "f = (1.2 ~ 1.3) * f_钻",
+    "symbols": [
+      {
+        "symbol": "f",
+        "meaning": "用钻头扩钻时的进给量",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "f_钻",
+        "meaning": "钻同样尺寸实心孔时的进给量（实例查《切削手册》表2.7为0.56）",
+        "unit": "mm/r"
+      }
+    ],
+    "conditions": "利用钻头对已有底孔进行扩钻时确定进给量；实例中取 f = 1.35 f_钻 = 0.76 mm/r（按机床取 f = 0.76 mm/r）。",
+    "book_page": "19",
+    "pdf_page": 29,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p19-4",
+    "name": "利用钻头扩钻时切削速度经验换算公式",
+    "formula_latex": "v = \\left(\\frac{1}{2} \\sim \\frac{1}{3}\\right) v_{\\text{钻}}",
+    "formula_plain": "v = (1/2 ~ 1/3) * v_钻",
+    "symbols": [
+      {
+        "symbol": "v",
+        "meaning": "用钻头扩钻时的切削速度",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "v_钻",
+        "meaning": "钻同样尺寸实心孔时的切削速度（实例查《切削手册》表2.13为19.25）",
+        "unit": "m/min"
+      }
+    ],
+    "conditions": "利用钻头对已有底孔进行扩钻时确定切削速度；实例中令 v = 0.4 v_钻 = 7.7 m/min。",
+    "book_page": "19",
+    "pdf_page": 29,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p19-5",
+    "name": "扩钻/扩孔/锪孔/内孔倒角/钻底孔主轴计算转速公式",
+    "formula_latex": "n_{\\mathrm{s}} = \\frac{1000 v}{\\pi D}",
+    "formula_plain": "n_s = 1000 * v / (π * D)",
+    "symbols": [
+      {
+        "symbol": "n_s",
+        "meaning": "计算主轴转速（书p.20钻Rc1/8底孔写作 n）",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "v",
+        "meaning": "选定切削速度",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "D",
+        "meaning": "加工孔直径（分别为41、43、55、43、8.8）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "适用于扩钻φ41（原文印刷结果5.9 r/min）、扩φ43（57 r/min）、锪φ55（48 r/min）、φ43内孔倒角（118 r/min）及钻φ8.8底孔（904 r/min）。",
+    "book_page": "19",
+    "pdf_page": 29,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p19-6",
+    "name": "扩孔及钻扩孔切削速度经验换算公式",
+    "formula_latex": "v = 0.4 v_{\\text{钻}}",
+    "formula_plain": "v = 0.4 * v_钻",
+    "symbols": [
+      {
+        "symbol": "v",
+        "meaning": "扩孔或钻扩孔时的切削速度（实例为7.7）",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "v_钻",
+        "meaning": "用钻头钻同样尺寸实心孔时的切削速度（实例为19.25）",
+        "unit": "m/min"
+      }
+    ],
+    "conditions": "用于扩孔钻扩花键底孔φ43 mm（进给量按《切削手册》表2.10及机床规格选 f=1.24 mm/r）。",
+    "book_page": "19",
+    "pdf_page": 29,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p20-1",
+    "name": "锪圆柱式沉头孔进给量经验换算公式",
+    "formula_latex": "f = \\frac{1}{3} f_{\\text{钻}} \\quad \\left[\\text{一般取 } \\left(\\frac{1}{2} \\sim \\frac{1}{3}\\right) f_{\\text{钻}}\\right]",
+    "formula_plain": "f = (1/3) * f_钻 [一般取 (1/2 ~ 1/3) * f_钻]",
+    "symbols": [
+      {
+        "symbol": "f",
+        "meaning": "锪沉头孔进给量（实例算得0.2，按机床取0.21）",
+        "unit": "mm/r"
+      },
+      {
+        "symbol": "f_钻",
+        "meaning": "钻孔时的进给量（实例为0.6）",
+        "unit": "mm/r"
+      }
+    ],
+    "conditions": "书p.19-20，锪圆柱式沉头孔φ55 mm，进给量约为钻孔时的 1/2 ~ 1/3，实例取 1/3。",
+    "book_page": "20",
+    "pdf_page": 30,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p20-2",
+    "name": "锪圆柱式沉头孔切削速度经验换算公式",
+    "formula_latex": "v = \\frac{1}{3} v_{\\text{钻}} \\quad \\left[\\text{一般取 } \\left(\\frac{1}{2} \\sim \\frac{1}{3}\\right) v_{\\text{钻}}\\right]",
+    "formula_plain": "v = (1/3) * v_钻 [一般取 (1/2 ~ 1/3) * v_钻]",
+    "symbols": [
+      {
+        "symbol": "v",
+        "meaning": "锪沉头孔切削速度（实例算得8.33）",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "v_钻",
+        "meaning": "钻孔时的切削速度（实例为25）",
+        "unit": "m/min"
+      }
+    ],
+    "conditions": "书p.19-20，锪圆柱式沉头孔φ55 mm，切削速度约为钻孔时的 1/2 ~ 1/3，实例取 1/3。",
+    "book_page": "20",
+    "pdf_page": 30,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p20-3",
+    "name": "锪孔/内孔倒角/钻底孔实际切削速度计算公式",
+    "formula_latex": "v = \\frac{\\pi D n_{\\mathrm{w}}}{1000}",
+    "formula_plain": "v = π * D * n_w / 1000",
+    "symbols": [
+      {
+        "symbol": "v",
+        "meaning": "实际切削速度",
+        "unit": "m/min"
+      },
+      {
+        "symbol": "D",
+        "meaning": "加工孔径（锪沉头孔为55，内孔倒角为43，钻底孔为8.8）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "n_w",
+        "meaning": "按机床选取的实际主轴转速（钻底孔处写作 n，取680；倒角取120；锪孔选取44但原文代入48）",
+        "unit": "r/min"
+      }
+    ],
+    "conditions": "用于选定机床转速后核算实际切削速度；锪φ55孔原文算得8.29 m/min，φ43倒角算得16.2 m/min，钻φ8.8底孔算得18.8 m/min。",
+    "book_page": "20",
+    "pdf_page": 30,
+    "modules": [
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p20-4",
+    "name": "沉头孔深度工艺尺寸链基本尺寸换算公式（实例）",
+    "formula_latex": "A = 185 - 45 = 140\\,(\\mathrm{mm})",
+    "formula_plain": "A = 185 - 45 = 140 (mm)",
+    "symbols": [
+      {
+        "symbol": "A",
+        "meaning": "基准不重合时加工应保证的工序测量尺寸（减环）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "工序2工步（4）加工φ55 mm沉头孔测量长度，工艺基准与设计基准不重合；见图1-4，45 mm为封闭环（终结环），185 mm为增环（总长）。",
+    "book_page": "20",
+    "pdf_page": 30,
+    "modules": [
+      "M3",
+      "M4"
+    ]
+  },
+  {
+    "formula_id": "F-p20-5",
+    "name": "工艺尺寸链封闭环公差公式（极值法）",
+    "formula_latex": "T_{(45)} = T_{(185)} + T_{(140)}",
+    "formula_plain": "T_(45) = T_(185) + T_(140)",
+    "symbols": [
+      {
+        "symbol": "T_(45)",
+        "meaning": "封闭环（尺寸45 mm）的公差（按自由尺寸IT16取1.6）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "T_(185)",
+        "meaning": "组成环（尺寸185 mm）的公差",
+        "unit": "mm"
+      },
+      {
+        "symbol": "T_(140)",
+        "meaning": "组成环（工序尺寸A=140 mm）的公差",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "极值法工艺尺寸链基本规则：封闭环公差等于各组成环公差之和。",
+    "book_page": "20",
+    "pdf_page": 30,
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "formula_id": "F-p20-6",
+    "name": "工艺尺寸链等公差法公差分配公式（实例）",
+    "formula_latex": "T_{(185)} = T_{(140)} = 0.8\\,\\mathrm{mm}",
+    "formula_plain": "T_(185) = T_(140) = 0.8 mm",
+    "symbols": [
+      {
+        "symbol": "T_(185)",
+        "meaning": "组成环尺寸185 mm分配所得公差",
+        "unit": "mm"
+      },
+      {
+        "symbol": "T_(140)",
+        "meaning": "组成环工序尺寸140 mm分配所得公差",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "尺寸链较简单时采用等公差法分配公差；封闭环45 mm按自由尺寸公差等级IT16取 T_(45)=1.6 mm，平均分配给两个组成环。",
+    "book_page": "20",
+    "pdf_page": 30,
+    "modules": [
+      "M3"
+    ]
+  },
+  {
+    "formula_id": "F-p20-7",
+    "name": "内孔倒角成形车削切削工时计算公式",
+    "formula_latex": "t = \\frac{l + l_1}{n_{\\mathrm{w}} f}",
+    "formula_plain": "t = (l + l_1) / (n_w * f)",
+    "symbols": [
+      {
+        "symbol": "t",
+        "meaning": "切削工时（实例为0.83）",
+        "unit": "min"
+      },
+      {
+        "symbol": "l",
+        "meaning": "倒角切削行程长度（实例为5）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l_1",
+        "meaning": "切入长度（实例为3）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "n_w",
+        "meaning": "按机床说明书选取的主轴转速（实例为120）",
+        "unit": "r/min"
+      },
+      {
+        "symbol": "f",
+        "meaning": "按成形车削制订的进给量（见《切削手册》表1.8，实例为0.08）",
+        "unit": "mm/r"
+      }
+    ],
+    "conditions": "工序3在卧式车床 C620-1 上用高速钢车刀车φ43 mm内孔 5×30° 倒角，无切出长度（l_2=0），算得 t = (5+3)/(120×0.08) = 0.83 min。",
+    "book_page": "20",
+    "pdf_page": 30,
+    "modules": [
+      "M4"
+    ]
+  }
+]

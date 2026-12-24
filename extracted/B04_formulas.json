@@ -1,0 +1,572 @@
+[
+  {
+    "formula_id": "F-p21-1",
+    "name": "工序4（续）孔加工切削工时计算公式",
+    "formula_latex": "t = \\frac{l + l_1 + l_2}{n_{\\text{w}} f} = \\frac{11 + 4 + 3}{680 \\times 0.11} = 0.24\\,(\\text{min})",
+    "formula_plain": "t = (l + l_1 + l_2) / (n_w * f) = (11 + 4 + 3) / (680 * 0.11) = 0.24 (min)",
+    "symbols": [
+      {"symbol": "t", "meaning": "切削工时", "unit": "min"},
+      {"symbol": "l", "meaning": "切削加工长度（实例取值 11）", "unit": "mm"},
+      {"symbol": "l_1", "meaning": "切入长度（实例取值 4）", "unit": "mm"},
+      {"symbol": "l_2", "meaning": "切出长度（实例取值 3）", "unit": "mm"},
+      {"symbol": "n_w", "meaning": "机床实际主轴转速（实例取值 680）", "unit": "r/min"},
+      {"symbol": "f", "meaning": "每转进给量（实例取值 0.11）", "unit": "mm/r"}
+    ],
+    "conditions": "承接书 p.20 工序 4 的孔加工单次走刀切削工时计算。",
+    "book_page": "21",
+    "pdf_page": 31,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p21-2",
+    "name": "拉花键孔切削工时计算公式",
+    "formula_latex": "t = \\frac{Z_{\\text{b}} l \\eta k}{1000 v f_z z} = \\frac{3.5 \\times 140 \\times 1.2 \\times 1.4}{1000 \\times 3.6 \\times 0.06 \\times 9} = 0.42\\,(\\text{min})",
+    "formula_plain": "t = (Z_b * l * eta * k) / (1000 * v * f_z * z) = (3.5 * 140 * 1.2 * 1.4) / (1000 * 3.6 * 0.06 * 9) = 0.42 (min)",
+    "symbols": [
+      {"symbol": "t", "meaning": "拉削切削工时", "unit": "min"},
+      {"symbol": "Z_b", "meaning": "单面余量（实例由 φ43 mm 拉削至 φ50 mm，取 3.5）", "unit": "mm"},
+      {"symbol": "l", "meaning": "拉削表面长度（实例取 140）", "unit": "mm"},
+      {"symbol": "η", "meaning": "考虑校准部分的长度系数（实例取 1.2）", "unit": "无量纲"},
+      {"symbol": "k", "meaning": "考虑机床返回行程系数（实例取 1.4）", "unit": "无量纲"},
+      {"symbol": "v", "meaning": "拉削速度（实例 0.06 m/s 即 3.6）", "unit": "m/min"},
+      {"symbol": "f_z", "meaning": "拉刀单面齿升（实例取 0.06）", "unit": "mm"},
+      {"symbol": "z", "meaning": "拉刀同时工作齿数（实例取 9）", "unit": "无量纲"}
+    ],
+    "conditions": "工序 5 拉花键孔时使用花键拉刀拉削加工的切削工时计算。",
+    "book_page": "21",
+    "pdf_page": 31,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p21-3",
+    "name": "拉刀齿距计算公式",
+    "formula_latex": "p = (1.25 \\sim 1.5)\\sqrt{l} = 1.35\\sqrt{140} = 16\\,\\text{mm}",
+    "formula_plain": "p = (1.25 ~ 1.5) * sqrt(l) = 1.35 * sqrt(140) = 16 mm",
+    "symbols": [
+      {"symbol": "p", "meaning": "拉刀齿距", "unit": "mm"},
+      {"symbol": "l", "meaning": "拉削表面长度（实例取 140）", "unit": "mm"}
+    ],
+    "conditions": "工序 5 拉花键孔，根据拉削表面长度估算花键拉刀齿距，实例系数取 1.35。",
+    "book_page": "21",
+    "pdf_page": 31,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p21-4",
+    "name": "拉刀同时工作齿数计算公式",
+    "formula_latex": "z = \\frac{l}{p} = \\frac{140}{16} \\approx 9",
+    "formula_plain": "z = l / p = 140 / 16 ≈ 9",
+    "symbols": [
+      {"symbol": "z", "meaning": "拉刀同时工作齿数", "unit": "无量纲"},
+      {"symbol": "l", "meaning": "拉削表面长度（实例取 140；注：原文符号说明处印刷为 z = 1/p，计算式处印刷为 z = l/p）", "unit": "mm"},
+      {"symbol": "p", "meaning": "拉刀齿距（实例取 16）", "unit": "mm"}
+    ],
+    "conditions": "工序 5 拉花键孔，由拉削表面长度和拉刀齿距计算同时工作齿数。",
+    "book_page": "21",
+    "pdf_page": 31,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p21-5",
+    "name": "铣削理论主轴转速计算公式",
+    "formula_latex": "n_{\\text{s}} = \\frac{1000 v}{\\pi d_{\\text{w}}} = \\frac{1000 \\times 27}{\\pi \\times 225} = 38\\,(\\text{r/min})",
+    "formula_plain": "n_s = (1000 * v) / (pi * d_w) = (1000 * 27) / (pi * 225) = 38 (r/min)",
+    "symbols": [
+      {"symbol": "n_s", "meaning": "计算（理论）主轴转速", "unit": "r/min"},
+      {"symbol": "v", "meaning": "选定切削速度（实例 0.45 m/s 即 27）", "unit": "m/min"},
+      {"symbol": "d_w", "meaning": "铣刀直径（实例高速钢镶齿三面刃铣刀 d_w = 225）", "unit": "mm"}
+    ],
+    "conditions": "工序 6 粗铣 φ39 mm 二孔端面，采用高速钢镶齿三面刃铣刀（d_w = 225 mm，z = 20）。",
+    "book_page": "21",
+    "pdf_page": 31,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p21-6",
+    "name": "铣削实际切削速度计算公式",
+    "formula_latex": "v = \\frac{\\pi d_{\\text{w}} n_{\\text{w}}}{1000} = \\frac{\\pi \\times 225 \\times 37.5}{1000} = 26.5\\,(\\text{m/min})",
+    "formula_plain": "v = (pi * d_w * n_w) / 1000 = (pi * 225 * 37.5) / 1000 = 26.5 (m/min)",
+    "symbols": [
+      {"symbol": "v", "meaning": "实际切削速度", "unit": "m/min"},
+      {"symbol": "d_w", "meaning": "铣刀直径（实例 225）", "unit": "mm"},
+      {"symbol": "n_w", "meaning": "按 X63 卧式铣床说明书选取的实际主轴转速（实例 37.5）", "unit": "r/min"}
+    ],
+    "conditions": "工序 6 粗铣 φ39 mm 二孔端面，X63 卧式铣床（见《工艺手册》表 4.2-39）。",
+    "book_page": "21",
+    "pdf_page": 31,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p21-7",
+    "name": "铣床工作台每分钟进给量计算公式",
+    "formula_latex": "f_{\\text{m}} = f_z z n_{\\text{w}} = 0.08 \\times 20 \\times 37.5 = 60\\,(\\text{mm/min})",
+    "formula_plain": "f_m = f_z * z * n_w = 0.08 * 20 * 37.5 = 60 (mm/min)",
+    "symbols": [
+      {"symbol": "f_m", "meaning": "工作台每分钟进给量", "unit": "mm/min"},
+      {"symbol": "f_z", "meaning": "每齿进给量（实例取 0.08，参考《切削手册》表 3.3）", "unit": "mm/齿"},
+      {"symbol": "z", "meaning": "铣刀齿数（实例 20）", "unit": "无量纲"},
+      {"symbol": "n_w", "meaning": "机床实际主轴转速（实例 37.5）", "unit": "r/min"}
+    ],
+    "conditions": "工序 6 粗铣 φ39 mm 二孔端面，X63 卧式铣床，查机床说明书刚好有 f_m = 60 mm/min。",
+    "book_page": "21",
+    "pdf_page": 31,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p21-8",
+    "name": "铣削加工切削工时计算公式",
+    "formula_latex": "t_{\\text{m}} = \\frac{l + l_1 + l_2}{f_{\\text{m}}} = \\frac{105}{60} = 1.75\\,(\\text{min})",
+    "formula_plain": "t_m = (l + l_1 + l_2) / f_m = 105 / 60 = 1.75 (min)",
+    "symbols": [
+      {"symbol": "t_m", "meaning": "铣削切削工时", "unit": "min"},
+      {"symbol": "l + l_1 + l_2", "meaning": "工作台总行程（利用作图法得出 105）", "unit": "mm"},
+      {"symbol": "f_m", "meaning": "工作台每分钟进给量（实例 60）", "unit": "mm/min"}
+    ],
+    "conditions": "工序 6 粗铣 φ39 mm 二孔端面，由于是粗铣，整个铣刀刀盘不必铣过整个工件，行程由作图法求得。",
+    "book_page": "21",
+    "pdf_page": 31,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-1",
+    "name": "低刚度零件钻孔进给量修正计算式",
+    "formula_latex": "f = (0.39 \\sim 0.47) \\times 0.75 = 0.29 \\sim 0.35\\,(\\text{mm/r})",
+    "formula_plain": "f = (0.39 ~ 0.47) * 0.75 = 0.29 ~ 0.35 (mm/r)",
+    "symbols": [
+      {"symbol": "f", "meaning": "修正后的钻孔进给量（后按 Z535 机床说明书取 0.25）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 7（1）钻孔 φ25 mm，钢的 σ_b < 800 MPa，d_0 = φ25 mm（《切削手册》表 2.7 查得 0.39~0.47 mm/r），因属低刚度零件乘系数 0.75。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-2",
+    "name": "钻孔理论主轴转速计算公式",
+    "formula_latex": "n_{\\text{s}} = \\frac{1000 V}{\\pi d_{\\text{w}}} = \\frac{1000 \\times 18}{\\pi \\times 25} = 229\\,(\\text{r/min})",
+    "formula_plain": "n_s = (1000 * V) / (pi * d_w) = (1000 * 18) / (pi * 25) = 229 (r/min)",
+    "symbols": [
+      {"symbol": "n_s", "meaning": "计算主轴转速", "unit": "r/min"},
+      {"symbol": "V", "meaning": "查表所得切削速度（原文此处印刷为大写 V，上文记为 v = 18，见《切削手册》表 2.13 及表 2.14）", "unit": "m/min"},
+      {"symbol": "d_w", "meaning": "钻头直径（实例 25）", "unit": "mm"}
+    ],
+    "conditions": "工序 7（1）在 Z535 钻床上钻 φ25 mm 孔。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-3",
+    "name": "钻孔实际切削速度计算公式",
+    "formula_latex": "v = \\frac{\\pi d_{\\text{w}} n_{\\text{w}}}{1000} = \\frac{\\pi \\times 25 \\times 195}{1000} = 15.3\\,(\\text{m/min})",
+    "formula_plain": "v = (pi * d_w * n_w) / 1000 = (pi * 25 * 195) / 1000 = 15.3 (m/min)",
+    "symbols": [
+      {"symbol": "v", "meaning": "实际切削速度", "unit": "m/min"},
+      {"symbol": "d_w", "meaning": "钻头直径（实例 25）", "unit": "mm"},
+      {"symbol": "n_w", "meaning": "按 Z535 机床说明书选取的实际转速（实例 195）", "unit": "r/min"}
+    ],
+    "conditions": "工序 7（1）钻孔 φ25 mm。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-4",
+    "name": "钻孔单孔与双孔切削工时计算公式",
+    "formula_latex": "t_{\\text{m}_1} = \\frac{l + l_1 + l_2}{n_{\\text{w}} f} = \\frac{19 + 9 + 3}{195 \\times 0.25} = 0.635\\,(\\text{min}),\\quad t_{\\text{m}} = t_{\\text{m}_1} \\times 2 = 0.635 \\times 2 = 1.27\\,(\\text{min})",
+    "formula_plain": "t_m1 = (l + l_1 + l_2) / (n_w * f) = (19 + 9 + 3) / (195 * 0.25) = 0.635 (min); t_m = t_m1 * 2 = 1.27 (min)",
+    "symbols": [
+      {"symbol": "t_m1", "meaning": "钻一个孔的切削时间", "unit": "min"},
+      {"symbol": "t_m", "meaning": "钻两个孔的本工步切削工时", "unit": "min"},
+      {"symbol": "l", "meaning": "孔深/加工长度（实例 19）", "unit": "mm"},
+      {"symbol": "l_1", "meaning": "钻头切入长度（实例 9）", "unit": "mm"},
+      {"symbol": "l_2", "meaning": "钻头切出长度（实例 3）", "unit": "mm"},
+      {"symbol": "n_w", "meaning": "机床实际主轴转速（实例 195）", "unit": "r/min"},
+      {"symbol": "f", "meaning": "进给量（实例 0.25）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 7（1）钻 φ25 mm 二孔。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-5",
+    "name": "扩钻进给量换算公式",
+    "formula_latex": "f = (1.2 \\sim 1.8) f_{\\text{钻}} = (1.2 \\sim 1.8) \\times 0.65 \\times 0.75 = 0.585 \\sim 0.87\\,(\\text{mm/r})",
+    "formula_plain": "f = (1.2 ~ 1.8) * f_钻 = (1.2 ~ 1.8) * 0.65 * 0.75 = 0.585 ~ 0.87 (mm/r)",
+    "symbols": [
+      {"symbol": "f", "meaning": "扩钻进给量（后按机床说明书取 0.57）", "unit": "mm/r"},
+      {"symbol": "f_钻", "meaning": "相应钻孔进给量（实例代入 0.65 × 0.75）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 7（2）用 φ37 mm 钻头对 φ25 mm 孔进行扩钻，按有关手册规定根据钻孔切削用量换算。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-6",
+    "name": "扩钻切削速度换算公式",
+    "formula_latex": "v = \\left(\\frac{1}{2} \\sim \\frac{1}{3}\\right) v_{\\text{钻}} = \\left(\\frac{1}{2} \\sim \\frac{1}{3}\\right) \\times 12 = 6 \\sim 4\\,(\\text{m/min})",
+    "formula_plain": "v = (1/2 ~ 1/3) * v_钻 = (1/2 ~ 1/3) * 12 = 6 ~ 4 (m/min)",
+    "symbols": [
+      {"symbol": "v", "meaning": "扩钻切削速度", "unit": "m/min"},
+      {"symbol": "v_钻", "meaning": "相应钻孔切削速度（实例取 12）", "unit": "m/min"}
+    ],
+    "conditions": "工序 7（2）用 φ37 mm 钻头对 φ25 mm 孔进行扩钻，由此算得主轴转速 n = 51.6 ~ 34 r/min，按机床说明书取 n_w = 68 r/min。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-7",
+    "name": "扩钻实际切削速度计算公式",
+    "formula_latex": "v = \\frac{\\pi d_{\\text{w}} n_{\\text{w}}}{1000} = \\frac{\\pi \\times 37 \\times 68}{1000} = 7.9\\,(\\text{m/min})",
+    "formula_plain": "v = (pi * d_w * n_w) / 1000 = (pi * 37 * 68) / 1000 = 7.9 (m/min)",
+    "symbols": [
+      {"symbol": "v", "meaning": "实际切削速度", "unit": "m/min"},
+      {"symbol": "d_w", "meaning": "扩钻钻头直径（实例 37）", "unit": "mm"},
+      {"symbol": "n_w", "meaning": "机床实际主轴转速（实例 68）", "unit": "r/min"}
+    ],
+    "conditions": "工序 7（2）扩钻 φ37 mm 孔。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-8",
+    "name": "扩钻单孔与双孔切削工时计算公式",
+    "formula_latex": "t_1 = \\frac{19 + 6 + 3}{n_{\\text{w}} f} = \\frac{28}{68 \\times 0.57} = 0.72\\,(\\text{min}),\\quad t = 0.72 \\times 2 = 1.44\\,(\\text{min})",
+    "formula_plain": "t_1 = (19 + 6 + 3) / (n_w * f) = 28 / (68 * 0.57) = 0.72 (min); t = 0.72 * 2 = 1.44 (min)",
+    "symbols": [
+      {"symbol": "t_1", "meaning": "扩钻一个孔的切削工时", "unit": "min"},
+      {"symbol": "t", "meaning": "扩钻两个孔的总切削工时", "unit": "min"},
+      {"symbol": "l", "meaning": "加工长度（实例 19）", "unit": "mm"},
+      {"symbol": "l_1", "meaning": "切入长度（实例 6）", "unit": "mm"},
+      {"symbol": "l_2", "meaning": "切出长度（实例 3）", "unit": "mm"},
+      {"symbol": "n_w", "meaning": "机床实际主轴转速（实例 68）", "unit": "r/min"},
+      {"symbol": "f", "meaning": "扩钻进给量（实例 0.57）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 7（2）扩钻 φ37 mm 二孔。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-9",
+    "name": "扩孔进给量修正计算式",
+    "formula_latex": "f = (0.9 \\sim 1.2) \\times 0.7 = 0.63 \\sim 0.84\\,(\\text{mm/r})",
+    "formula_plain": "f = (0.9 ~ 1.2) * 0.7 = 0.63 ~ 0.84 (mm/r)",
+    "symbols": [
+      {"symbol": "f", "meaning": "扩孔进给量（查机床说明书取 0.72）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 7（3）采用 φ38.7 专用扩孔钻扩孔 φ38.7 mm，见《切削手册》表 2.10。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p22-10",
+    "name": "扩孔单孔与双孔切削工时计算公式",
+    "formula_latex": "t_1 = \\frac{19 + 3 + 3}{n f} = \\frac{25}{68 \\times 0.72} = 0.51\\,(\\text{min}),\\quad t_{\\text{m}} = 0.51 \\times 2 = 1.02\\,(\\text{min})",
+    "formula_plain": "t_1 = (19 + 3 + 3) / (n * f) = 25 / (68 * 0.72) = 0.51 (min); t_m = 0.51 * 2 = 1.02 (min)",
+    "symbols": [
+      {"symbol": "t_1", "meaning": "扩孔一个孔的切削工时", "unit": "min"},
+      {"symbol": "t_m", "meaning": "加工两个孔的总切削工时", "unit": "min"},
+      {"symbol": "l", "meaning": "加工长度（实例 19）", "unit": "mm"},
+      {"symbol": "l_1", "meaning": "切入长度（实例 3）", "unit": "mm"},
+      {"symbol": "l_2", "meaning": "切出长度（实例 3）", "unit": "mm"},
+      {"symbol": "n", "meaning": "机床主轴转速（实例 68，对应 v = 8.26 m/min）", "unit": "r/min"},
+      {"symbol": "f", "meaning": "进给量（实例 0.72）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 7（3）扩孔 φ38.7 mm 二孔。",
+    "book_page": "22",
+    "pdf_page": 32,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p23-1",
+    "name": "金刚镗孔主轴转速计算公式",
+    "formula_latex": "n_{\\text{w}} = \\frac{1000 v}{\\pi D} = \\frac{1000 \\times 100}{\\pi \\times 39} = 816\\,(\\text{r/min})",
+    "formula_plain": "n_w = (1000 * v) / (pi * D) = (1000 * 100) / (pi * 39) = 816 (r/min)",
+    "symbols": [
+      {"symbol": "n_w", "meaning": "金刚镗床主轴转速（T740 为无级调速，直接采用计算值）", "unit": "r/min"},
+      {"symbol": "v", "meaning": "金刚镗床切削速度（实例取 100）", "unit": "m/min"},
+      {"symbol": "D", "meaning": "加工孔公称直径（实例 39）", "unit": "mm"}
+    ],
+    "conditions": "工序 8（1）精镗孔至 φ38.9 mm（Z = 0.1 mm，a_p = 0.1 mm，f = 0.1 mm/r），T740 金刚镗床无级调速；工序 8（2）细镗共用同一镗杆转速相同。",
+    "book_page": "23",
+    "pdf_page": 33,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p23-2",
+    "name": "金刚镗孔切削工时计算公式",
+    "formula_latex": "t_1 = \\frac{l + l_1 + l_2}{n_{\\text{w}} f} = \\frac{19 + 3 + 4}{816 \\times 0.1} = 0.32\\,(\\text{min}),\\quad t = 0.32 \\times 2 = 0.64\\,(\\text{min})",
+    "formula_plain": "t_1 = (l + l_1 + l_2) / (n_w * f) = (19 + 3 + 4) / (816 * 0.1) = 0.32 (min); t = 0.32 * 2 = 0.64 (min)",
+    "symbols": [
+      {"symbol": "t_1", "meaning": "镗一个孔的切削工时", "unit": "min"},
+      {"symbol": "t", "meaning": "镗两个孔的切削时间", "unit": "min"},
+      {"symbol": "l", "meaning": "孔加工长度（实例 19）", "unit": "mm"},
+      {"symbol": "l_1", "meaning": "切入长度（注：原文上行印刷为 l_2 = 3 mm，代入分子第二项为 3）", "unit": "mm"},
+      {"symbol": "l_2", "meaning": "切出长度（注：原文上行印刷为 l_3 = 4 mm，代入分子第三项为 4）", "unit": "mm"},
+      {"symbol": "n_w", "meaning": "主轴转速（实例 816）", "unit": "r/min"},
+      {"symbol": "f", "meaning": "进给量（实例 0.1）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 8（1）精镗与（2）细镗 φ39(+0.027/-0.010) mm 二孔，T740 金刚镗床。",
+    "book_page": "23",
+    "pdf_page": 33,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p23-3",
+    "name": "平面磨削砂轮轴向进给量计算公式",
+    "formula_latex": "f_{\\text{a}} = 0.5 B = 20\\,\\text{mm（双行程）}",
+    "formula_plain": "f_a = 0.5 * B = 20 mm (双行程)",
+    "symbols": [
+      {"symbol": "f_a", "meaning": "轴向进给量（每双行程）", "unit": "mm/双行程"},
+      {"symbol": "B", "meaning": "砂轮宽度（WA46KV6P350×40×127，B = 40）", "unit": "mm"}
+    ],
+    "conditions": "工序 9 磨 φ39 mm 二孔端面，采用 WA46KV6P350×40×127 平型砂轮。",
+    "book_page": "23",
+    "pdf_page": 33,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p23-4",
+    "name": "平面磨削端面切削工时计算公式",
+    "formula_latex": "t_1 = \\frac{2 L b Z_{\\text{b}} k}{1000 v f_{\\text{a}} f_{\\text{r}}},\\quad t_1 = \\frac{2 \\times 73 \\times 68 \\times 1.1}{1000 \\times 10 \\times 20 \\times 0.015} = \\frac{10920}{3000} = 3.64\\,(\\text{min}),\\quad t_{\\text{m}} = 3.64 \\times 2 = 7.28\\,(\\text{min})",
+    "formula_plain": "t_1 = (2 * L * b * Z_b * k) / (1000 * v * f_a * f_r); t_1 = (2 * 73 * 68 * 1.1) / (1000 * 10 * 20 * 0.015) = 10920 / 3000 = 3.64 (min); t_m = 3.64 * 2 = 7.28 (min)",
+    "symbols": [
+      {"symbol": "t_1", "meaning": "磨削一个表面的切削工时", "unit": "min"},
+      {"symbol": "t_m", "meaning": "磨削两端面的总切削工时", "unit": "min"},
+      {"symbol": "L", "meaning": "加工长度（实例 73）", "unit": "mm"},
+      {"symbol": "b", "meaning": "加工宽度（实例 68）", "unit": "mm"},
+      {"symbol": "Z_b", "meaning": "单面加工余量（实例 0.2；注：原文数值代入式未乘入 0.2）", "unit": "mm"},
+      {"symbol": "k", "meaning": "系数（实例 1.10）", "unit": "无量纲"},
+      {"symbol": "v", "meaning": "工作台移动速度（实例 v_w = 10）", "unit": "m/min"},
+      {"symbol": "f_a", "meaning": "工作台往返一次砂轮轴向进给量（实例 20）", "unit": "mm"},
+      {"symbol": "f_r", "meaning": "工作台往返一次砂轮径向进给量（实例 0.015）", "unit": "mm"}
+    ],
+    "conditions": "工序 9 磨 φ39 mm 二孔端面，见《工艺手册》表 6.2-8。",
+    "book_page": "23",
+    "pdf_page": 33,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p24-1",
+    "name": "钻螺纹底孔进给量修正计算式",
+    "formula_latex": "f = 0.2 \\times 0.50 = 0.1\\,(\\text{mm/r})",
+    "formula_plain": "f = 0.2 * 0.50 = 0.1 (mm/r)",
+    "symbols": [
+      {"symbol": "f", "meaning": "钻螺纹底孔进给量", "unit": "mm/r"}
+    ],
+    "conditions": "工序 10 钻螺纹底孔 4-φ6.7 mm，见《切削手册》表 2.7。",
+    "book_page": "24",
+    "pdf_page": 34,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p24-2",
+    "name": "钻螺纹底孔理论主轴转速计算公式",
+    "formula_latex": "n_{\\text{s}} = \\frac{1000 v}{\\pi D} = \\frac{1000 \\times 20}{\\pi \\times 6.7} = 950\\,(\\text{r/min})",
+    "formula_plain": "n_s = (1000 * v) / (pi * D) = (1000 * 20) / (pi * 6.7) = 950 (r/min)",
+    "symbols": [
+      {"symbol": "n_s", "meaning": "计算主轴转速（后按机床取 n_w = 960 r/min，实际 v = 20.2 m/min）", "unit": "r/min"},
+      {"symbol": "v", "meaning": "切削速度（实例 20，见《切削手册》表 2.13 及表 2.14）", "unit": "m/min"},
+      {"symbol": "D", "meaning": "钻头直径（实例 6.7）", "unit": "mm"}
+    ],
+    "conditions": "工序 10 钻螺纹底孔 4-φ6.7 mm。",
+    "book_page": "24",
+    "pdf_page": 34,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p24-3",
+    "name": "钻螺纹底孔（4孔）切削工时计算公式",
+    "formula_latex": "t_{\\text{m}} = \\frac{l + l_1 + l_2}{n_{\\text{w}} f} \\times 4 = \\frac{19 + 3 + 1}{960 \\times 0.1} \\times 4 = 0.96\\,(\\text{min})",
+    "formula_plain": "t_m = ((l + l_1 + l_2) / (n_w * f)) * 4 = ((19 + 3 + 1) / (960 * 0.1)) * 4 = 0.96 (min)",
+    "symbols": [
+      {"symbol": "t_m", "meaning": "钻 4 个孔的总切削工时", "unit": "min"},
+      {"symbol": "l", "meaning": "加工长度（实例 19）", "unit": "mm"},
+      {"symbol": "l_1", "meaning": "切入长度（实例 3）", "unit": "mm"},
+      {"symbol": "l_2", "meaning": "切出长度（实例 1）", "unit": "mm"},
+      {"symbol": "n_w", "meaning": "机床实际主轴转速（实例 960）", "unit": "r/min"},
+      {"symbol": "f", "meaning": "进给量（实例 0.1）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 10 钻螺纹底孔 4-φ6.7 mm。",
+    "book_page": "24",
+    "pdf_page": 34,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p24-4",
+    "name": "攻公制螺纹 M8（4孔）切削工时计算公式",
+    "formula_latex": "t_{\\text{m}_1} = \\frac{(l + l_1 + l_2) 2}{n f} \\times 4 = \\frac{(19 + 3 + 3) \\times 2}{195 \\times 1} \\times 4 = 1.02\\,(\\text{min})",
+    "formula_plain": "t_m1 = (((l + l_1 + l_2) * 2) / (n * f)) * 4 = (((19 + 3 + 3) * 2) / (195 * 1)) * 4 = 1.02 (min)",
+    "symbols": [
+      {"symbol": "t_m1", "meaning": "攻 4 个 M8 螺纹孔的切削工时", "unit": "min"},
+      {"symbol": "l", "meaning": "螺纹加工长度（实例 19）", "unit": "mm"},
+      {"symbol": "l_1", "meaning": "切入长度（实例 3）", "unit": "mm"},
+      {"symbol": "l_2", "meaning": "切出长度（实例 3）", "unit": "mm"},
+      {"symbol": "n", "meaning": "机床主轴转速（实例 n_w = 195，对应 v = 4.9 m/min）", "unit": "r/min"},
+      {"symbol": "f", "meaning": "攻丝每转进给量/螺距（实例代入 1）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 11 攻螺纹 4-M8 mm（含正转攻入与反转退出，故乘 2）。",
+    "book_page": "24",
+    "pdf_page": 34,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p24-5",
+    "name": "攻锥螺纹 Rc1/8 切削工时计算公式",
+    "formula_latex": "t_{\\text{m}_2} = \\frac{l + l_1 + l_2}{n f} \\times 2 = \\frac{11 + 3}{195 \\times 0.94} \\times 2 = 0.15\\,(\\text{min})",
+    "formula_plain": "t_m2 = ((l + l_1 + l_2) / (n * f)) * 2 = ((11 + 3) / (195 * 0.94)) * 2 = 0.15 (min)",
+    "symbols": [
+      {"symbol": "t_m2", "meaning": "攻 Rc1/8 锥螺纹孔的切削工时", "unit": "min"},
+      {"symbol": "l", "meaning": "螺纹加工长度（实例 11）", "unit": "mm"},
+      {"symbol": "l_1", "meaning": "切入长度（实例 3）", "unit": "mm"},
+      {"symbol": "l_2", "meaning": "切出长度（实例 0）", "unit": "mm"},
+      {"symbol": "n", "meaning": "机床主轴转速（与 M8 相同，取 195）", "unit": "r/min"},
+      {"symbol": "f", "meaning": "攻丝进给量/螺距（实例代入 0.94）", "unit": "mm/r"}
+    ],
+    "conditions": "工序 11 攻锥螺纹 Rc1/8，切削用量一律按加工 M8 选取。",
+    "book_page": "24",
+    "pdf_page": 34,
+    "modules": ["M4"]
+  },
+  {
+    "formula_id": "F-p24-6",
+    "name": "高速钢镶齿三面刃铣刀铣削力计算公式",
+    "formula_latex": "F = \\frac{c_{\\text{F}} a_{\\text{p}}^{x_{\\text{F}}} f_z^{y_{\\text{F}}} a_{\\text{e}}^{u_{\\text{F}}} z}{d_0^{q_{\\text{F}}} n^{w_{\\text{F}}}} = \\frac{650 \\times 3.1 \\times 0.08^{0.72} \\times 40^{0.86} \\times 20}{225^{0.86}} = 1456\\,(\\text{N})",
+    "formula_plain": "F = (c_F * a_p^x_F * f_z^y_F * a_e^u_F * z) / (d_0^q_F * n^w_F) = (650 * 3.1 * 0.08^0.72 * 40^0.86 * 20) / (225^0.86) = 1456 (N)",
+    "symbols": [
+      {"symbol": "F", "meaning": "单把铣刀圆周铣削力", "unit": "N"},
+      {"symbol": "c_F", "meaning": "切削力系数（实例取 650）", "unit": "无量纲"},
+      {"symbol": "a_p", "meaning": "背吃刀量/铣削宽度（实例取 3.1）", "unit": "mm"},
+      {"symbol": "x_F", "meaning": "a_p 的指数（实例取 1.0）", "unit": "无量纲"},
+      {"symbol": "f_z", "meaning": "每齿进给量（实例取 0.08）", "unit": "mm"},
+      {"symbol": "y_F", "meaning": "f_z 的指数（实例取 0.72）", "unit": "无量纲"},
+      {"symbol": "a_e", "meaning": "侧吃刀量/铣削深度（实例取 40，在加工面上测量的近似值）", "unit": "mm"},
+      {"symbol": "u_F", "meaning": "a_e 的指数（实例取 0.86）", "unit": "无量纲"},
+      {"symbol": "z", "meaning": "铣刀齿数（实例 20）", "unit": "无量纲"},
+      {"symbol": "d_0", "meaning": "铣刀直径（实例 225）", "unit": "mm"},
+      {"symbol": "q_F", "meaning": "d_0 的指数（实例取 0.86）", "unit": "无量纲"},
+      {"symbol": "n", "meaning": "铣刀转速", "unit": "r/min"},
+      {"symbol": "w_F", "meaning": "n 的指数（实例取 0）", "unit": "无量纲"}
+    ],
+    "conditions": "1.2.3.2（2）工序 6 铣床夹具设计切削力计算，高速钢镶齿三面刃铣刀 φ225 mm、z = 20，见《切削手册》表 3.28；公式本体在书 p.24，参数说明及代入结果在书 p.25。",
+    "book_page": "24-25",
+    "pdf_page": 34,
+    "modules": ["M4", "M5"]
+  },
+  {
+    "formula_id": "F-p25-1",
+    "name": "双铣刀总铣削力及水平、垂直分力计算公式",
+    "formula_latex": "F_{\\text{实}} = 2 F = 2912\\,(\\text{N}),\\quad F_{\\text{H}} = 1.1 F_{\\text{实}} = 3203\\,(\\text{N}),\\quad F_{\\text{V}} = 0.3 F_{\\text{实}} = 873\\,(\\text{N})",
+    "formula_plain": "F_实 = 2 * F = 2912 (N); F_H = 1.1 * F_实 = 3203 (N); F_V = 0.3 * F_实 = 873 (N)",
+    "symbols": [
+      {"symbol": "F", "meaning": "单把铣刀圆周铣削力（实例 1456）", "unit": "N"},
+      {"symbol": "F_实", "meaning": "两把铣刀同时铣削时的实际总圆周铣削力", "unit": "N"},
+      {"symbol": "F_H", "meaning": "水平分力", "unit": "N"},
+      {"symbol": "F_V", "meaning": "垂直分力", "unit": "N"}
+    ],
+    "conditions": "工序 6 采用两把高速钢镶齿三面刃铣刀同时铣削工件两个端面。",
+    "book_page": "25",
+    "pdf_page": 35,
+    "modules": ["M4", "M5"]
+  },
+  {
+    "formula_id": "F-p25-2",
+    "name": "夹具切削力计算安全系数公式",
+    "formula_latex": "K = K_1 K_2 K_3 K_4",
+    "formula_plain": "K = K_1 * K_2 * K_3 * K_4",
+    "symbols": [
+      {"symbol": "K", "meaning": "总安全系数", "unit": "无量纲"},
+      {"symbol": "K_1", "meaning": "基本安全系数（实例取 1.5）", "unit": "无量纲"},
+      {"symbol": "K_2", "meaning": "加工性质系数（实例取 1.1）", "unit": "无量纲"},
+      {"symbol": "K_3", "meaning": "刀具钝化系数（实例取 1.1）", "unit": "无量纲"},
+      {"symbol": "K_4", "meaning": "断续切削系数（实例取 1.1）", "unit": "无量纲"}
+    ],
+    "conditions": "铣床专用夹具计算夹紧力时考虑各项工况安全系数。",
+    "book_page": "25",
+    "pdf_page": 35,
+    "modules": ["M5"]
+  },
+  {
+    "formula_id": "F-p25-3",
+    "name": "计入安全系数的水平切削力计算公式",
+    "formula_latex": "F' = K F_{\\text{H}} = 1.5 \\times 1.1 \\times 1.1 \\times 1.1 \\times 3203 = 6395\\,(\\text{N})",
+    "formula_plain": "F' = K * F_H = 1.5 * 1.1 * 1.1 * 1.1 * 3203 = 6395 (N)",
+    "symbols": [
+      {"symbol": "F'", "meaning": "计入安全系数后的计算水平切削力", "unit": "N"},
+      {"symbol": "K", "meaning": "总安全系数（实例 1.5 × 1.1 × 1.1 × 1.1）", "unit": "无量纲"},
+      {"symbol": "F_H", "meaning": "水平切削分力（实例 3203）", "unit": "N"}
+    ],
+    "conditions": "粗铣二孔端面铣床夹具夹紧力计算。",
+    "book_page": "25",
+    "pdf_page": 35,
+    "modules": ["M5"]
+  },
+  {
+    "formula_id": "F-p25-4",
+    "name": "克服水平切削力所需实际夹紧力计算公式",
+    "formula_latex": "N(f_1 + f_2) = K F_{\\text{H}},\\quad N = \\frac{K F_{\\text{H}}}{f_1 + f_2} = \\frac{6395}{0.5} = 12790\\,(\\text{N})",
+    "formula_plain": "N * (f_1 + f_2) = K * F_H; N = (K * F_H) / (f_1 + f_2) = 6395 / 0.5 = 12790 (N)",
+    "symbols": [
+      {"symbol": "N", "meaning": "克服水平切削力所需的实际夹紧力", "unit": "N"},
+      {"symbol": "K", "meaning": "总安全系数", "unit": "无量纲"},
+      {"symbol": "F_H", "meaning": "水平切削分力（实例 K*F_H = 6395）", "unit": "N"},
+      {"symbol": "f_1", "meaning": "夹具定位面上的摩擦系数（实例取 0.25）", "unit": "无量纲"},
+      {"symbol": "f_2", "meaning": "夹具夹紧面上的摩擦系数（实例取 0.25）", "unit": "无量纲"}
+    ],
+    "conditions": "靠定位面与夹紧面上的摩擦力平衡水平切削力 K*F_H。",
+    "book_page": "25",
+    "pdf_page": 35,
+    "modules": ["M5"]
+  },
+  {
+    "formula_id": "F-p25-5",
+    "name": "气缸-斜楔夹紧机构实际夹紧力计算公式",
+    "formula_latex": "N_{\\text{气}} = 3900 i = 3900 \\times 3.42 = 13338\\,(\\text{N})",
+    "formula_plain": "N_气 = 3900 * i = 3900 * 3.42 = 13338 (N)",
+    "symbols": [
+      {"symbol": "N_气", "meaning": "由气缸-斜楔机构产生的实际夹紧力", "unit": "N"},
+      {"symbol": "3900", "meaning": "φ100 mm 气缸在压缩空气单位压力 p = 0.5 MPa 时的气缸推力", "unit": "N"},
+      {"symbol": "i", "meaning": "斜楔机构扩力比（楔角 α = 10°、Ⅳ型结构，i = 3.42）", "unit": "无量纲"}
+    ],
+    "conditions": "选用 φ100 mm 气缸（p = 0.5 MPa，推力 3900 N）配合楔角 α = 10°、Ⅳ型斜楔机构（i = 3.42），校核 N_气 = 13338 N > 所需夹紧力 12790 N，可安全工作。",
+    "book_page": "25",
+    "pdf_page": 35,
+    "modules": ["M5"]
+  },
+  {
+    "formula_id": "F-p25-6",
+    "name": "花键孔与定位花键轴键槽最大侧向间隙计算公式",
+    "formula_latex": "\\Delta b_{\\max} = 0.048 - (-0.065) = 0.113\\,(\\text{mm})",
+    "formula_plain": "Delta_b_max = 0.048 - (-0.065) = 0.113 (mm)",
+    "symbols": [
+      {"symbol": "Δb_max", "meaning": "工件安装在夹具花键轴上时键槽处的最大侧向间隙", "unit": "mm"},
+      {"symbol": "0.048", "meaning": "花键孔键槽宽 5(+0.048/0) mm 的上偏差", "unit": "mm"},
+      {"symbol": "-0.065", "meaning": "夹具定位花键轴键宽 5(-0.025/-0.065) mm 的下偏差", "unit": "mm"}
+    ],
+    "conditions": "定位误差分析，计算花键孔键槽宽 5(+0.048/0) mm 与定位花键轴键宽 5(-0.025/-0.065) mm 配合产生的最大侧向间隙。",
+    "book_page": "25",
+    "pdf_page": 35,
+    "modules": ["M5"]
+  },
+  {
+    "formula_id": "F-p25-7",
+    "name": "花键侧向间隙引起零件最大转角计算公式",
+    "formula_latex": "\\tan\\alpha = \\frac{\\Delta b_{\\max}}{R} = \\frac{0.113}{25} = 0.00452",
+    "formula_plain": "tan(alpha) = Delta_b_max / R = 0.113 / 25 = 0.00452",
+    "symbols": [
+      {"symbol": "α", "meaning": "由花键键槽侧向间隙引起的零件最大转角", "unit": "rad 或 °（下文续算）"},
+      {"symbol": "Δb_max", "meaning": "键槽处最大侧向间隙（实例 0.113）", "unit": "mm"},
+      {"symbol": "R", "meaning": "花键大径半径（φ50 mm 花键孔大径之半，实例 25）", "unit": "mm"}
+    ],
+    "conditions": "定位误差分析，校核 φ39 mm 二孔端面垂线与 φ50 mm 花键孔键槽宽中心线 2° 转角公差要求（后续角度换算承接书 p.26）。",
+    "book_page": "25",
+    "pdf_page": 35,
+    "modules": ["M5"]
+  }
+]

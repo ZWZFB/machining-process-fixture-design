@@ -1,0 +1,192 @@
+[
+  {
+    "formula_id": "F-p75-1",
+    "name": "V形块定位铣削圆柱平面（基准为轴线）时对刀块位置尺寸公式",
+    "formula_latex": "H' = H - S",
+    "formula_plain": "H' = H - S",
+    "symbols": [
+      {
+        "symbol": "H'",
+        "meaning": "对刀块工作面到工件圆柱轴线的计算位置尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "H",
+        "meaning": "工件加工平面到圆柱轴线的工序尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "S",
+        "meaning": "对刀塞尺厚度",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "表3-10第1行：圆柱工件（外圆直径D）在V形块中定位，顶部铣削水平平面，工序尺寸H以圆柱轴线为设计基准，对刀块顶工作面与加工平面间使用厚度为S的塞尺对刀。",
+    "book_page": "75",
+    "pdf_page": 85,
+    "modules": [
+      "M7",
+      "M5",
+      "M6"
+    ]
+  },
+  {
+    "formula_id": "F-p75-2",
+    "name": "V形块定位铣削圆柱平面（基准为下母线）时对刀块位置尺寸公式",
+    "formula_latex": "H' = H - \\frac{D}{2} - S",
+    "formula_plain": "H' = H - D/2 - S",
+    "symbols": [
+      {
+        "symbol": "H'",
+        "meaning": "对刀块工作面到工件圆柱轴线的计算位置尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "H",
+        "meaning": "工件加工平面到圆柱最下母线的工序尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "D",
+        "meaning": "圆柱工件外圆直径",
+        "unit": "mm"
+      },
+      {
+        "symbol": "S",
+        "meaning": "对刀塞尺厚度",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "表3-10第2行：圆柱工件在V形块中定位，顶部铣削水平平面，工序尺寸H由圆柱最下母线量至加工平面，使用厚度为S的塞尺对刀。",
+    "book_page": "75",
+    "pdf_page": 85,
+    "modules": [
+      "M7",
+      "M5",
+      "M6"
+    ]
+  },
+  {
+    "formula_id": "F-p75-3",
+    "name": "V形块定位铣削圆柱平面（基准为上母线）时对刀块位置尺寸公式",
+    "formula_latex": "H' = \\frac{D}{2} - H - S",
+    "formula_plain": "H' = D/2 - H - S",
+    "symbols": [
+      {
+        "symbol": "H'",
+        "meaning": "对刀块工作面到工件圆柱轴线的计算位置尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "D",
+        "meaning": "圆柱工件外圆直径",
+        "unit": "mm"
+      },
+      {
+        "symbol": "H",
+        "meaning": "工件加工平面距圆柱最上母线的切深工序尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "S",
+        "meaning": "对刀塞尺厚度",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "表3-10第3行：圆柱工件在V形块中定位，顶部铣削水平平面，工序尺寸H由圆柱最上母线向下量至加工平面，使用厚度为S的塞尺对刀。",
+    "book_page": "75",
+    "pdf_page": 85,
+    "modules": [
+      "M7",
+      "M5",
+      "M6"
+    ]
+  },
+  {
+    "formula_id": "F-p75-4",
+    "name": "斜装套筒工件以工艺孔间接标注对刀块位置尺寸公式",
+    "formula_latex": "H' = (l + B)\\sin\\alpha + \\frac{D}{2}\\cos\\alpha - S",
+    "formula_plain": "H' = (l + B)*sin(alpha) + (D/2)*cos(alpha) - S",
+    "symbols": [
+      {
+        "symbol": "H'",
+        "meaning": "对刀块工作面到工艺孔中心的竖直计算位置尺寸（原夹具简图中标为H）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "l",
+        "meaning": "套筒工件左端面至斜面顶角交点的轴向工序尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "B",
+        "meaning": "工艺孔中心沿倾斜心轴方向至工件左定位端面的距离",
+        "unit": "mm"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "待加工斜面与工件轴线的夹角（即斜心轴对水平面的倾斜角）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "D",
+        "meaning": "套筒工件外圆直径",
+        "unit": "mm"
+      },
+      {
+        "symbol": "S",
+        "meaning": "对刀塞尺厚度",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "表3-10第4行：套筒工件加工斜面与轴线成α角（既不平行又不垂直），工件装于倾斜角α的斜心轴上使待加工斜面呈水平，通过位于斜心轴延长轴线上的工艺孔间接标注对刀块工作面位置，使用厚度为S的塞尺对刀。",
+    "book_page": "75",
+    "pdf_page": 85,
+    "modules": [
+      "M7",
+      "M5",
+      "M6"
+    ]
+  },
+  {
+    "formula_id": "F-p75-5",
+    "name": "斜装块状工件以标棒间接标注对刀块位置尺寸公式",
+    "formula_latex": "H' = \\left(L - \\frac{D}{2} - \\frac{D}{2}\\cot\\alpha\\right)\\sin\\alpha - S",
+    "formula_plain": "H' = (L - D/2 - (D/2)*cot(alpha))*sin(alpha) - S",
+    "symbols": [
+      {
+        "symbol": "H'",
+        "meaning": "对刀块工作面到标棒中心的竖直计算位置尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "L",
+        "meaning": "块状工件左端面至斜面底部交点的底面长度工序尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "D",
+        "meaning": "标棒直径",
+        "unit": "mm"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "待加工斜面与工件底面的夹角（即夹具定位斜面对水平面的倾斜角）",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "S",
+        "meaning": "对刀塞尺厚度",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "表3-10第5行：块状工件加工斜面与底面成α角，工件装于倾斜角为α的定位斜面与垂直左挡块所构成的直角定位槽中使待加工斜面呈水平，并在拐角处放置与两定位面相切的直径为D的标棒间接标注对刀块工作面位置，使用厚度为S的塞尺对刀。",
+    "book_page": "75",
+    "pdf_page": 85,
+    "modules": [
+      "M7",
+      "M5",
+      "M6"
+    ]
+  }
+]

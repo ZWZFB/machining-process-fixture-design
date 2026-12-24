@@ -1,0 +1,68 @@
+[
+  {
+    "formula_id": "F-p26-1",
+    "name": "花键定位最大侧隙引起的工件转角结果（接书p.25）",
+    "formula_latex": "\\alpha = 0.258^{\\circ}",
+    "formula_plain": "α = 0.258°",
+    "symbols": [
+      {
+        "symbol": "α",
+        "meaning": "由花键孔与定位花键轴最大侧隙引起的工件最大转角",
+        "unit": "°"
+      }
+    ],
+    "conditions": "承接书p.25万向节滑动叉铣床夹具花键定位最大侧隙计算，用于检验最大侧隙是否满足零件精度要求。",
+    "book_page": "26",
+    "pdf_page": 36,
+    "modules": ["M5"]
+  },
+  {
+    "formula_id": "F-p26-2",
+    "name": "花键孔与定位心轴外径最大间隙计算式",
+    "formula_latex": "\\Delta_{\\max} = 0.048 - (-0.083) = 0.131\\ (\\text{mm})",
+    "formula_plain": "Δ_max = 0.048 - (-0.083) = 0.131 (mm)",
+    "symbols": [
+      {
+        "symbol": "Δ_max",
+        "meaning": "零件花键孔与定位心轴外径的最大配合间隙",
+        "unit": "mm"
+      },
+      {
+        "symbol": "0.048",
+        "meaning": "零件花键孔外径上偏差",
+        "unit": "mm"
+      },
+      {
+        "symbol": "-0.083",
+        "meaning": "定位心轴外径下偏差",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "万向节滑动叉粗铣φ39 mm二孔外端面工序，计算花键孔与定位花键心轴间隙定位误差。",
+    "book_page": "26",
+    "pdf_page": 36,
+    "modules": ["M5"]
+  },
+  {
+    "formula_id": "F-p26-3",
+    "name": "定位间隙引起的最大倾角（最大平行度误差）",
+    "formula_latex": "\\frac{0.131}{100}",
+    "formula_plain": "最大倾角（φ39 mm孔端面对花键孔中心线的最大平行度误差） = 0.131/100",
+    "symbols": [
+      {
+        "symbol": "0.131",
+        "meaning": "零件花键孔与定位心轴外径的最大间隙 Δ_max",
+        "unit": "mm"
+      },
+      {
+        "symbol": "100",
+        "meaning": "定位花键轴的配合长度",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "当定位花键轴的长度取100 mm时，由最大间隙Δ_max=0.131 mm引起的φ39 mm孔端面对花键孔中心线的最大平行度误差；因φ39 mm孔外端面后续还需磨削加工，该误差值可以允许。",
+    "book_page": "26",
+    "pdf_page": 36,
+    "modules": ["M5"]
+  }
+]

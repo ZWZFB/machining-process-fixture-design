@@ -1,0 +1,147 @@
+[
+  {
+    "formula_id": "F-p61-1",
+    "name": "夹具制造误差总和与工件相应公差的基本控制原则",
+    "formula_latex": "\\sum \\Delta_{\\text{夹}} \\le \\left(\\frac{1}{5} \\sim \\frac{1}{3}\\right) T_{\\text{工}}",
+    "formula_plain": "夹具制造误差总和 <= (1/5 ~ 1/3) × 工件相应公差",
+    "symbols": [
+      {
+        "symbol": "\\sum \\Delta_{\\text{夹}}",
+        "meaning": "夹具制造误差的总和",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "T_{\\text{工}}",
+        "meaning": "工件相应公差",
+        "unit": "原文未注单位"
+      }
+    ],
+    "conditions": "制订夹具公差和技术要求的基本原则；为保证工件加工精度，应使夹具制造误差总和不超过工件相应公差的1/5~1/3，否则应进行工序误差分析计算使其满足误差计算不等式。",
+    "book_page": "61",
+    "pdf_page": 71,
+    "modules": ["M5", "M7"]
+  },
+  {
+    "formula_id": "F-p61-2",
+    "name": "工件单向公差转换为夹具平均基本尺寸与对称制造公差（两孔中心距实例）",
+    "formula_latex": "250^{+0.1}_{0}\\text{ mm} \\longrightarrow 250.05 \\pm 0.05\\text{ mm} \\xrightarrow{\\text{取 } 1/3} 250.05 \\pm 0.015\\text{ mm}; \\quad \\text{错误标注校验：} 250 - 0.015 = 249.985\\text{ mm} < 250\\text{ mm}",
+    "formula_plain": "工件 250(+0.1/0) mm -> 换算平均尺寸对称公差 250.05 ± 0.05 mm -> 取对称公差的1/3得夹具尺寸 250.05 ± 0.015 mm（错误标注 250 ± 0.015 mm 的最小极限尺寸为 249.985 mm，超出工件公差范围）",
+    "symbols": [
+      {
+        "symbol": "250^{+0.1}_{0}",
+        "meaning": "工件两孔中心距原单向公差尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "250.05",
+        "meaning": "换算后的平均尺寸，作为夹具相应的基本尺寸",
+        "unit": "mm"
+      },
+      {
+        "symbol": "\\pm 0.05",
+        "meaning": "换算后的工件双向对称分布公差",
+        "unit": "mm"
+      },
+      {
+        "symbol": "\\pm 0.015",
+        "meaning": "取工件对称分布公差（±0.05 mm）的1/3（原书取值）作为夹具制造公差",
+        "unit": "mm"
+      },
+      {
+        "symbol": "249.985",
+        "meaning": "错误标注 250 ± 0.015 mm 时的夹具孔距最小极限尺寸",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "适用于夹具设计中将单向或非对称双向分布的工件尺寸公差换算为平均基本尺寸及双向对称制造公差（对应图3-1实例）。",
+    "book_page": "61-62",
+    "pdf_page": 71,
+    "modules": ["M5", "M7"]
+  },
+  {
+    "formula_id": "F-p62-1",
+    "name": "直接与工件工序尺寸公差和技术要求有关的夹具公差经验选取公式",
+    "formula_latex": "T_{\\text{夹}} = \\left(\\frac{1}{5} \\sim \\frac{1}{2}\\right) T_{\\text{工}}",
+    "formula_plain": "T_夹 = (1/5 ~ 1/2) × T_工",
+    "symbols": [
+      {
+        "symbol": "T_{\\text{夹}}",
+        "meaning": "直接与工件加工精度有关的夹具相应尺寸公差或形位技术要求公差",
+        "unit": "原文未注单位"
+      },
+      {
+        "symbol": "T_{\\text{工}}",
+        "meaning": "工件相应的工序尺寸公差或技术要求公差",
+        "unit": "原文未注单位"
+      }
+    ],
+    "conditions": "适用于夹具定位元件间、导向/对刀元件间、导向/对刀元件与定位元件间的尺寸公差，以及与工件技术要求有关的平行度等形位公差（书p.62、p.64、p.65）；具体比例结合工件加工精度、生产批量及工厂制造水平确定，并可查表3-1、表3-2、表3-3。",
+    "book_page": "62",
+    "pdf_page": 72,
+    "modules": ["M5", "M7"]
+  },
+  {
+    "formula_id": "F-p65-1",
+    "name": "对刀块水平工作面到定位面尺寸及制造公差计算（轴上铣键槽实例）",
+    "formula_latex": "20^{0}_{-0.2}\\text{ mm} \\longrightarrow 19.9 \\pm 0.1\\text{ mm}; \\quad H_{\\text{对刀}} = 19.9 - 3 = 16.9\\text{ mm}; \\quad T_{\\text{对刀}} = \\frac{1}{3} \\times 0.2 \\approx 0.06\\text{ mm} \\;(\\pm 0.03\\text{ mm}) \\implies 16.9 \\pm 0.03\\text{ mm}",
+    "formula_plain": "20(0/-0.2) mm -> 19.9 ± 0.1 mm; H_对刀 = 19.9 - 3 = 16.9 mm; T_对刀 = (1/3) × 0.2 ≈ 0.06 mm (即 ±0.03 mm) -> 对刀块尺寸标注 16.9 ± 0.03 mm",
+    "symbols": [
+      {
+        "symbol": "20^{0}_{-0.2}",
+        "meaning": "工件键槽加工尺寸（单向分布公差）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "19.9 \\pm 0.1",
+        "meaning": "换算后的平均尺寸与对称公差（工序尺寸公差为0.2 mm）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "3",
+        "meaning": "对刀塞尺厚度",
+        "unit": "mm"
+      },
+      {
+        "symbol": "H_{\\text{对刀}}",
+        "meaning": "对刀块水平工作面到定位面的基本尺寸（16.9 mm）",
+        "unit": "mm"
+      },
+      {
+        "symbol": "T_{\\text{对刀}}",
+        "meaning": "对刀块工作面到定位面距离的制造公差（按相应工序尺寸公差的1/5~1/2确定，本例取1/3得约0.06 mm即±0.03 mm）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "适用于在轴上铣削键槽时，采用对刀块与厚度3 mm塞尺确定刀具切削深度位置的对刀尺寸及公差计算（对应图3-5）。",
+    "book_page": "64-65",
+    "pdf_page": 75,
+    "modules": ["M5", "M7"]
+  },
+  {
+    "formula_id": "F-p65-2",
+    "name": "对刀块垂直工作面到定位面的距离计算公式（铣键槽对称对刀）",
+    "formula_latex": "L_{\\text{垂直}} = \\frac{b}{2} + \\text{塞尺}",
+    "formula_plain": "L_垂直 = b/2 + 塞尺",
+    "symbols": [
+      {
+        "symbol": "L_{\\text{垂直}}",
+        "meaning": "对刀块垂直工作面到定位面（轴中心线对称基准）的距离",
+        "unit": "mm"
+      },
+      {
+        "symbol": "b",
+        "meaning": "待加工键槽宽度",
+        "unit": "mm"
+      },
+      {
+        "symbol": "\\text{塞尺}",
+        "meaning": "对刀用塞尺厚度（本例为3 mm）",
+        "unit": "mm"
+      }
+    ],
+    "conditions": "适用于轴上铣削对称键槽时确定对刀块垂直工作面到定位面（对称基准）的距离（对应图3-5）；公差数值同样按相应工序尺寸公差的1/5~1/2确定。",
+    "book_page": "65",
+    "pdf_page": 75,
+    "modules": ["M5", "M7"]
+  }
+]
